@@ -15,18 +15,25 @@ import PreviewCanvas from '../components/PreviewCanvas';
 import HomeView from '../components/HomeView';
 import AdBanner from '../components/AdBanner';
 import Interstitial from '../components/Interstitial';
+
 import ThemeStyles from '../components/ThemeStyles';
+import AuthModal from '../components/auth/AuthModal';
 import { ViewState, TabState, ThemeType, CustomDimensions } from '../types';
 import { INITIAL_MARKDOWN, GUIDE_MARKDOWN as INITIAL_GUIDE_MARKDOWN } from '../constants';
 
 const PANEL_MIN_WIDTH = 320;
 const PANEL_MAX_WIDTH = 800;
 
+import { createClient } from '../lib/supabase/client'; // Add verify import
+
+// ... imports
+
 export default function App() {
   const { 
     markdown, theme, themeOptions, pageSize, 
     setMarkdown, createVersion, user, history, activeHistoryId,
-    loadFromHistory, newDocument, createGuide, importDocument, incrementUsage, login
+    loadFromHistory, newDocument, createGuide, importDocument, incrementUsage, 
+    setUser // Add setUser
   } = useStore();
 
   const [parsedHtml, setParsedHtml] = useState('');
@@ -35,10 +42,32 @@ export default function App() {
   const [panelWidth, setPanelWidth] = useState(450);
   const [isResizing, setIsResizing] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
   const [openTabIds, setOpenTabIds] = useState<string[]>([]);
-  const [isSaving, setIsSaving] = useState(false); // Added for tab status
+  const [isSaving, setIsSaving] = useState(false); 
+
+  // Auth Persistence
+  useEffect(() => {
+    const supabase = createClient();
+    
+    // Check initial session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user?.email) {
+        setUser(session.user.email);
+      }
+    });
+
+    // Listen for changes
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user?.email);
+    });
+
+    return () => subscription.unsubscribe();
+  }, [setUser]);
 
   // Header Logic
   useEffect(() => {
@@ -266,6 +295,11 @@ export default function App() {
         onCancel={() => setIsExporting(false)} 
       />
 
+      <AuthModal 
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+      />
+
       {/* HEADER NAVBAR */}
       <header className="h-14 shrink-0 bg-[#0e1217] border-b border-slate-800 flex items-center px-4 z-30 shadow-2xl">
         <div className="flex items-center h-full gap-1">
@@ -335,17 +369,18 @@ export default function App() {
 
         <div className="flex items-center gap-3">
           {/* Exporting Indicator can go here if needed */}
-          <div className="flex items-center gap-2">
+
+
             {user.tier.id === 'anonymous' ? (
-              <button onClick={login} className="h-9 w-9 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+              <button onClick={() => setIsAuthOpen(true)} className="h-9 w-9 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
                 <UserIcon size={18} />
               </button>
             ) : (
-              <div className="w-8 h-8 rounded bg-slate-700 flex items-center justify-center text-white text-[10px] font-black shadow-md cursor-pointer hover:ring-2 ring-blue-500 transition-all" onClick={login}>
+              <div className="w-8 h-8 rounded bg-slate-700 flex items-center justify-center text-white text-[10px] font-black shadow-md cursor-pointer hover:ring-2 ring-blue-500 transition-all" onClick={() => setIsAuthOpen(true)}>
                 {user.tier.id[0].toUpperCase()}
               </div>
             )}
-          </div>
+
         </div>
       </header>
 

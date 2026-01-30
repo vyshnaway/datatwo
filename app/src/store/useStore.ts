@@ -40,7 +40,13 @@ interface AppState {
     importDocument: (markdown: string) => boolean;
     saveSession: () => void;
 
-    login: () => void;
+    // Auth Actions
+    login: (email: string) => void; // We'll handle the actual async Auth call in the component for now to keep store sync simple, or we can move it here. 
+    // Actually, let's keep the store as a state holder and sync it.
+    // Better pattern: Store holds the user object. Components call Supabase.
+    // BUT user asked to "setup auth login", suggesting I should wire it up.
+    // Let's add setUser to update state from Supabase session.
+    setUser: (email: string | undefined) => void;
     logout: () => void;
 }
 
@@ -419,22 +425,28 @@ export const useStore = create<AppState>((set, get) => ({
             return { user: { ...state.user, usage: newUsage } };
         });
     },
-    login: () => {
+
+    setUser: (email) => { // Updates the user state based on auth
         if (!isClient) return;
-        set({
+        set((state) => ({
             user: {
-                tier: TIERS.free,
-                usage: getStoredUsage()
+                ...state.user,
+                tier: email ? TIERS.free : TIERS.anonymous,
+                // We could store email in the user object if we updated the UserTier interface
             }
-        });
+        }));
     },
-    logout: () => {
+
+    login: () => {
+        // Deprecated mock logic, now handled by AuthModal + setUser
+        get().setUser('mock@user.com');
+    },
+
+    logout: async () => {
         if (!isClient) return;
-        set({
-            user: {
-                tier: TIERS.anonymous,
-                usage: getStoredUsage()
-            }
-        });
+        const { createClient } = await import('../lib/supabase/client');
+        const supabase = createClient();
+        await supabase.auth.signOut();
+        get().setUser(undefined);
     },
 }));
