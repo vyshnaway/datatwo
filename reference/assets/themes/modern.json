@@ -1,0 +1,8 @@
+
+{
+  "options": [
+    { "id": "fontSize", "label": "Font Size", "type": "select", "values": [{"id": "small", "label": "Small"}, {"id": "medium", "label": "Medium"}, {"id": "large", "label": "Large"}] },
+    { "id": "accentColor", "label": "Accent Color", "type": "select", "values": [{"id": "blue", "label": "Corporate Blue"}, {"id": "green", "label": "Growth Green"}, {"id": "slate", "label": "Minimalist"}] },
+    { "id": "spacing", "label": "Text Density", "type": "select", "values": [{"id": "compact", "label": "Compact"}, {"id": "relaxed", "label": "Relaxed"}] }
+  ]
+}

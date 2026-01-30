@@ -1,0 +1,7 @@
+
+{
+  "options": [
+    { "id": "fontSize", "label": "Body Size", "type": "select", "values": [{"id": "small", "label": "9pt"}, {"id": "medium", "label": "11pt"}] },
+    { "id": "accentColor", "label": "Ink Variant", "type": "select", "values": [{"id": "slate", "label": "Deep Black"}, {"id": "blue", "label": "Oxford Blue"}] }
+  ]
+}

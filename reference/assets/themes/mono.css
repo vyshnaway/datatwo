@@ -1,0 +1,8 @@
+
+.pdf-container {
+  font-family: 'Fira Code', monospace;
+}
+:root[data-show-line-numbers="true"] .pdf-container pre {
+  border-left: 4px solid #10b981;
+  padding-left: 1.5rem;
+}

@@ -1,0 +1,7 @@
+
+{
+  "options": [
+    { "id": "showLineNumbers", "label": "Line Markers", "type": "toggle" },
+    { "id": "accentColor", "label": "Terminal Hue", "type": "select", "values": [{"id": "green", "label": "Matrix"}, {"id": "slate", "label": "Console"}] }
+  ]
+}
