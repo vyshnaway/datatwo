@@ -12,7 +12,8 @@ interface AppState {
     customDimensions: CustomDimensions;
     customCSS?: string;
     customConfig?: string;
-    viewMode: 'editor' | 'mixed' | 'preview';
+    viewMode: 'editor' | 'mixed';
+    previewZoom: number;
     history: HistoryItem[];
     currentSessionId: string;
     activeHistoryId: string | null;
@@ -29,7 +30,8 @@ interface AppState {
     setThemeOptions: (options: Partial<ThemeOptions>) => void;
     setPageSize: (size: PageSize) => void;
     setCustomDimensions: (dims: Partial<CustomDimensions>) => void;
-    setViewMode: (mode: 'editor' | 'mixed' | 'preview') => void;
+    setViewMode: (mode: 'editor' | 'mixed') => void;
+    setPreviewZoom: (zoom: number) => void;
     incrementUsage: () => void;
 
     // History Actions
@@ -109,7 +111,8 @@ export const useStore = create<AppState>((set, get) => ({
     customDimensions: persistedSession?.customDimensions ?? { width: 210, height: 297 },
     customCSS: persistedSession?.customCSS ?? '',
     customConfig: persistedSession?.customConfig ?? '',
-    viewMode: persistedSession?.viewMode ?? 'mixed',
+    viewMode: persistedSession?.viewMode ?? 'editor',
+    previewZoom: persistedSession?.previewZoom ?? 0.85,
     history: isClient ? getStoredHistory() : [],
     currentSessionId: persistedSession?.currentSessionId ?? generateId(),
     activeHistoryId: persistedSession?.activeHistoryId ?? null,
@@ -170,6 +173,10 @@ export const useStore = create<AppState>((set, get) => ({
         set({ viewMode });
         get().saveSession();
     },
+    setPreviewZoom: (previewZoom) => {
+        set({ previewZoom });
+        get().saveSession();
+    },
 
     saveSession: () => {
         if (!isClient) return;
@@ -182,6 +189,7 @@ export const useStore = create<AppState>((set, get) => ({
             pageSize: state.pageSize,
             customDimensions: state.customDimensions,
             viewMode: state.viewMode,
+            previewZoom: state.previewZoom,
             currentSessionId: state.currentSessionId,
             activeHistoryId: state.activeHistoryId
         };

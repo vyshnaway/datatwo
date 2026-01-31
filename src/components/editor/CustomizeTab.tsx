@@ -15,7 +15,7 @@ const CustomizeTab: React.FC = () => {
           <button 
             key={tab}
             onClick={() => setActiveSubTab(tab)} 
-            className={`flex-1 flex items-center justify-center rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${activeSubTab === tab ? 'bg-white text-brand-orange shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+            className={`flex-1 flex items-center justify-center rounded-lg text-xs font-bold uppercase tracking-wide transition-all ${activeSubTab === tab ? 'bg-white text-brand shadow-sm' : 'text-slate-500 hover:text-foreground'}`}
           >
             {tab}
           </button>

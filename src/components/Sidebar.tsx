@@ -3,7 +3,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { 
   FileText, Settings2, Download, 
   Printer, FileCode, Hash, StickyNote, History,
-  Save, GitBranch, Sidebar as SidebarIcon, Columns, Monitor
+  Save, GitBranch, Eye, EyeOff, List
 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { TabState } from '../types';
@@ -17,12 +17,27 @@ interface SidebarProps {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
-  <button onClick={onClick} className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all group ${active ? 'text-brand-orange bg-brand-orange/10' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'}`}>
-    <Icon size={22} strokeWidth={active ? 2.5 : 1.5} />
-    {active && <div className="absolute left-0 w-[3px] h-6 bg-brand-orange rounded-r-full" />}
-    {badge && <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-brand-orange rounded-full border border-white" />}
-    <div className="absolute left-full ml-3 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap uppercase tracking-widest z-[60] shadow-xl">{label}</div>
+const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean; disabled?: boolean }> = ({ icon: Icon, active, onClick, label, badge, disabled }) => (
+  <button 
+    onClick={disabled ? undefined : onClick} 
+    className={`relative group w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-300 ${
+        disabled ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'
+    } ${
+        active 
+        ? 'bg-white shadow-soft-sm text-foreground scale-100 ring-1 ring-black/5' 
+        : !disabled ? 'text-slate-500 hover:text-foreground hover:bg-black/5' : 'text-slate-500'
+    }`}
+  >
+    <Icon size={20} className="transition-transform duration-300" strokeWidth={active ? 2 : 1.5} />
+    
+    {badge && <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-brand rounded-full border border-white" />}
+    
+    {!disabled && (
+        <div className="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 text-white text-[11px] font-medium rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-all translate-x-1 group-hover:translate-x-0 whitespace-nowrap shadow-xl z-[999]">
+            {label}
+            <div className="absolute left-0 top-1/2 -ml-1 -mt-1 w-2 h-2 bg-slate-900 rotate-45" />
+        </div>
+    )}
   </button>
 );
 
@@ -33,6 +48,8 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, handleExport
 
   const [isExportOpen, setIsExportOpen] = useState(false);
   const exportMenuRef = useRef<HTMLDivElement>(null);
+  
+  const isLibrary = activeTab === 'library';
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -43,52 +60,85 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, handleExport
   }, []);
 
   return (
-    <aside className="shrink-0 bg-surface border-r border-slate-200 flex flex-col items-center py-2 gap-2 z-40 px-1">
-      <div className="w-full flex flex-col">
-        <ActionIcon icon={FileText} active={activeTab === 'edit'} onClick={() => setActiveTab('edit')} label="Editor" />
-        <ActionIcon icon={StickyNote} active={activeTab === 'draft'} onClick={() => setActiveTab('draft')} label="Notes" />
-        <ActionIcon icon={Settings2} active={activeTab === 'customize'} onClick={() => setActiveTab('customize')} label="Customize" />
-        <ActionIcon icon={History} active={activeTab === 'history'} onClick={() => setActiveTab('history')} label="Snapshots" />
+    <aside className="shrink-0 bg-sidebar border-r border-border flex flex-col items-center py-4 gap-4 z-40 px-3 w-[68px] overflow-visible">
+      <div className="w-full flex flex-col items-center gap-2">
+        <ActionIcon icon={FileText} active={activeTab === 'edit'} onClick={() => setActiveTab('edit')} label="Editor" disabled={isLibrary} />
+        <ActionIcon icon={List} active={activeTab === 'toc'} onClick={() => setActiveTab('toc')} label="Table of Contents" disabled={isLibrary} />
+        <ActionIcon icon={StickyNote} active={activeTab === 'draft'} onClick={() => setActiveTab('draft')} label="Notes" disabled={isLibrary} />
+        <ActionIcon icon={Settings2} active={activeTab === 'customize'} onClick={() => setActiveTab('customize')} label="Customize" disabled={isLibrary} />
+        <ActionIcon icon={History} active={activeTab === 'history'} onClick={() => setActiveTab('history')} label="Snapshots" disabled={isLibrary} />
       </div>
 
-      <div className="flex-1" />
+      <div className="flex-1 w-px bg-gradient-to-b from-transparent via-border to-transparent my-2" />
 
-      <div className="w-full flex flex-col">
-        <div className="relative mb-2 flex flex-col gap-1 items-center border-b border-slate-200 pb-2">
-           <ActionIcon icon={SidebarIcon} active={viewMode === 'editor'} onClick={() => setViewMode('editor')} label="Editor Mode" />
-           <ActionIcon icon={Columns} active={viewMode === 'mixed'} onClick={() => setViewMode('mixed')} label="Split View" />
-           <ActionIcon icon={Monitor} active={viewMode === 'preview'} onClick={() => setViewMode('preview')} label="Preview Mode" />
-        </div>
+      <div className="w-full flex flex-col items-center gap-2">
 
         <div className="relative" ref={exportMenuRef}>
-         <ActionIcon icon={Save} onClick={saveVersion} label="Save Progress" />
-         <ActionIcon
+          <ActionIcon 
+              icon={Save} 
+              onClick={saveVersion} 
+              label="Save Progress" 
+              disabled={isLibrary} 
+          />
+          <ActionIcon
             icon={GitBranch}
             onClick={() => createVersion()}
             label={isVersionsAtLimit ? "Limit Reached" : "Capture Snapshot"}
-         />
-          <ActionIcon icon={Download} onClick={() => setIsExportOpen(!isExportOpen)} label="Export Output" active={isExportOpen} />
+            disabled={isLibrary}
+          />
+          <ActionIcon 
+            icon={Download}
+            onClick={() => setIsExportOpen(!isExportOpen)} 
+            label="Export" 
+            active={isExportOpen} 
+            disabled={isLibrary} 
+          />
+          
           {isExportOpen && (
-            <div className="absolute left-full bottom-0 mb-[-4px] ml-3 w-56 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-[70] animate-in fade-in slide-in-from-left-2 duration-200">
-              <div className="px-3 py-2 border-b border-slate-100 mb-1"><span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Document Export</span></div>
-              <button onClick={() => handleExport('pdf')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-left transition-all group">
-                <div className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center"><Printer size={16} /></div>
-                <div className="flex flex-col"><span className="text-xs font-black uppercase text-slate-800 tracking-tighter">PDF Document</span></div>
-              </button>
-              <button onClick={() => handleExport('docx')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-left transition-all group">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><FileText size={16} /></div>
-                <div className="flex flex-col"><span className="text-xs font-black uppercase text-slate-800 tracking-tighter">Word Doc</span></div>
-              </button>
-              <button onClick={() => handleExport('html')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-left transition-all group">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><FileCode size={16} /></div>
-                <div className="flex flex-col"><span className="text-xs font-black uppercase text-slate-800 tracking-tighter">HTML Web</span></div>
-              </button>
-              <button onClick={() => handleExport('md')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-left transition-all group">
-                <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><Hash size={16} /></div>
-                <div className="flex flex-col"><span className="text-xs font-black uppercase text-slate-800 tracking-tighter">Markdown</span></div>
-              </button>
+            <div className="absolute left-full bottom-0 ml-4 w-60 bg-surface rounded-2xl shadow-soft-xl border border-border p-3 z-[70] animate-in fade-in slide-in-from-left-2 duration-300">
+              <div className="px-3 py-2 mb-2 border-b border-border">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Export Document</span>
+              </div>
+              <div className="grid gap-1">
+                  <button onClick={() => handleExport('pdf')} className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-sidebar text-left transition-all group">
+                    <div className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0"><Printer size={16} /></div>
+                    <div className="flex flex-col">
+                        <span className="text-xs font-semibold text-foreground">PDF Document</span>
+                        <span className="text-[9px] text-slate-400">High fidelity print</span>
+                    </div>
+                  </button>
+                  <button onClick={() => handleExport('docx')} className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-sidebar text-left transition-all group">
+                    <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><FileText size={16} /></div>
+                    <div className="flex flex-col">
+                        <span className="text-xs font-semibold text-foreground">MS Word</span>
+                        <span className="text-[9px] text-slate-400">Editable format</span>
+                    </div>
+                  </button>
+                  <button onClick={() => handleExport('html')} className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-sidebar text-left transition-all group">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><FileCode size={16} /></div>
+                    <div className="flex flex-col">
+                        <span className="text-xs font-semibold text-foreground">HTML File</span>
+                        <span className="text-[9px] text-slate-400">Web ready</span>
+                    </div>
+                  </button>
+                  <button onClick={() => handleExport('md')} className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-sidebar text-left transition-all group">
+                     <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><Hash size={16} /></div>
+                     <div className="flex flex-col">
+                        <span className="text-xs font-semibold text-foreground">Markdown</span>
+                        <span className="text-[9px] text-slate-400">Raw content</span>
+                    </div>
+                  </button>
+              </div>
             </div>
           )}
+        </div>
+        <div className="relative flex flex-col gap-2 items-center pt-2">
+           <ActionIcon 
+             icon={viewMode === 'mixed' ? Eye : EyeOff} 
+             active={viewMode === 'mixed'} 
+             onClick={() => setViewMode(viewMode === 'mixed' ? 'editor' : 'mixed')} 
+             label={viewMode === 'mixed' ? "Hide Preview" : "Show Preview"} 
+           />
         </div>
       </div>
     </aside>

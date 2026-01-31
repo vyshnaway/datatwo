@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { RefreshCw, AlertCircle } from 'lucide-react';
+import { RefreshCw, AlertCircle, Minus, Plus, Maximize } from 'lucide-react';
 import PreviewIframe from './PreviewIframe';
 import { ThemeType, ThemeOptions, PageSize, CustomDimensions } from '../types';
 
@@ -16,10 +16,12 @@ interface PreviewCanvasProps {
   isResizing: boolean;
 }
 
+import { useStore } from '../store/useStore';
+
 const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ 
   parsedHtml, theme, themeOptions, pageSize, customDimensions, customCSS, error, setError, isResizing 
 }) => {
-  const [zoom, setZoom] = useState(0.85); 
+  const { previewZoom, setPreviewZoom } = useStore();
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const [isSpacePressed, setIsSpacePressed] = useState(false);
   const [isDraggingCanvas, setIsDraggingCanvas] = useState(false);
@@ -27,7 +29,7 @@ const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
   const resetCanvas = () => {
-    setZoom(0.85);
+    setPreviewZoom(0.85);
     setPanOffset({ x: 0, y: 0 });
   };
 
@@ -60,8 +62,8 @@ const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
     if (e.ctrlKey || e.metaKey || isSpacePressed) {
       e.preventDefault();
       const delta = e.deltaY * -0.001;
-      const newZoom = Math.min(Math.max(0.1, zoom + delta), 3);
-      setZoom(newZoom);
+      const newZoom = Math.min(Math.max(0.1, previewZoom + delta), 3);
+      setPreviewZoom(newZoom);
     }
   };
 
@@ -106,24 +108,46 @@ const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
       )}
       
       <div 
-        className="w-full h-full transition-transform duration-75 ease-out origin-center"
-        style={{ transform: `translate(${panOffset.x}px, ${panOffset.y}px) scale(${zoom})` }}
+        className="transition-transform duration-75 ease-out origin-top-left"
+        style={{ 
+          width: `${100 / previewZoom}%`, 
+          height: `${100 / previewZoom}%`,
+          transform: `scale(${previewZoom})` 
+        }}
       >
         <PreviewIframe html={parsedHtml} theme={theme} themeOptions={themeOptions} pageSize={pageSize} customDimensions={customDimensions} customCSS={customCSS} />
       </div>
 
-      <div className="absolute bottom-6 right-6 pointer-events-none z-10 flex flex-col items-end gap-2">
-        <div className="flex items-center gap-2">
-          <button onClick={resetCanvas} className="pointer-events-auto w-8 h-8 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center text-slate-400 hover:text-brand-orange active:scale-90" title="Reset View">
-            <RefreshCw size={14} />
-          </button>
-          <div className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-sm text-[10px] font-black text-slate-500 uppercase tracking-widest">
-            {Math.round(zoom * 100)}% Canvas View
-          </div>
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 p-1.5 rounded-2xl bg-white border border-border shadow-soft-xl animate-in slide-in-from-bottom-4 duration-500">
+        <button 
+           onClick={() => setPreviewZoom(Math.max(0.2, previewZoom - 0.1))} 
+           className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-black/5 text-slate-500 hover:text-foreground transition-colors"
+           title="Zoom Out"
+        >
+          <Minus size={16} />
+        </button>
+        
+        <div className="px-3 min-w-[3rem] text-center text-xs font-bold text-slate-600 cursor-default select-none source-code-pro">
+           {Math.round(previewZoom * 100)}%
         </div>
-        <div className="px-3 py-1.5 rounded-full bg-slate-900 text-white shadow-sm text-[9px] font-black uppercase tracking-widest opacity-40">
-          Space + Drag to Pan
-        </div>
+
+        <button 
+           onClick={() => setPreviewZoom(Math.min(3, previewZoom + 0.1))} 
+           className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-black/5 text-slate-500 hover:text-foreground transition-colors"
+           title="Zoom In"
+        >
+          <Plus size={16} />
+        </button>
+
+        <div className="w-px h-4 bg-border mx-1" />
+
+        <button 
+           onClick={resetCanvas} 
+           className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-black/5 text-slate-500 hover:text-brand transition-colors"
+           title="Reset View"
+        >
+          <Maximize size={16} />
+        </button>
       </div>
     </div>
   );

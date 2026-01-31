@@ -18,13 +18,13 @@ const ConfigSettings: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       <div className="space-y-6">
-        <label className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] flex items-center gap-2">
-          <Settings size={12} /> PROJECT IDENTITY
+        <label className="text-xs font-bold uppercase text-slate-500 tracking-wider flex items-center gap-2">
+          <Settings size={14} /> PROJECT IDENTITY
         </label>
         
         <div className="space-y-5">
           <div className="space-y-1.5">
-            <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest block ml-1">Document Title</label>
+            <label className="text-[10px] font-bold uppercase text-slate-400 tracking-wide block ml-1">Document Title</label>
             <input 
               type="text" 
               value={activeVersion?.title || ''} 
@@ -35,7 +35,7 @@ const ConfigSettings: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-             <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest block ml-1">Document Description</label>
+             <label className="text-[10px] font-bold uppercase text-slate-400 tracking-wide block ml-1">Document Description</label>
              <textarea 
                value={activeVersion?.projectDescription || ''} 
                onChange={(e) => updateProjectMetadata({ projectDescription: e.target.value })}
@@ -46,13 +46,13 @@ const ConfigSettings: React.FC = () => {
           </div>
 
           <div className="pt-4 border-t border-slate-100">
-            <label className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] flex items-center gap-2 mb-4">
-              <Info size={12} /> VERSION METADATA
+            <label className="text-xs font-bold uppercase text-slate-500 tracking-wider flex items-center gap-2 mb-4">
+              <Info size={14} /> VERSION METADATA
             </label>
             <div className="space-y-5">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest block ml-1">Version Title</label>
+                    <label className="text-[10px] font-bold uppercase text-slate-400 tracking-wide block ml-1">Version Title</label>
                     <input 
                       type="text" 
                       value={activeVersion?.versionName || ''} 
@@ -62,7 +62,7 @@ const ConfigSettings: React.FC = () => {
                     />
                 </div>
                 <div className="space-y-1.5">
-                    <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest block ml-1">Page Format</label>
+                    <label className="text-[10px] font-bold uppercase text-slate-400 tracking-wide block ml-1">Page Format</label>
                     <select 
                       value={pageSize} 
                       onChange={e => setPageSize(e.target.value as PageSize)} 
@@ -74,7 +74,7 @@ const ConfigSettings: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest block ml-1">Version Description</label>
+                <label className="text-[10px] font-bold uppercase text-slate-400 tracking-wide block ml-1">Version Description</label>
                 <textarea 
                   value={activeVersion?.description || ''} 
                   onChange={(e) => updateActiveMetadata({ description: e.target.value })}
@@ -89,8 +89,8 @@ const ConfigSettings: React.FC = () => {
       </div>
 
       <div className="pt-8 border-t border-slate-100 space-y-4">
-        <label className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] flex items-center gap-2">
-          <Link2 size={12} /> RESOURCE REPOSITORY
+        <label className="text-xs font-bold uppercase text-slate-500 tracking-wider flex items-center gap-2">
+          <Link2 size={14} /> RESOURCE REPOSITORY
         </label>
         <div className="space-y-2">
           <input 
@@ -100,7 +100,7 @@ const ConfigSettings: React.FC = () => {
             placeholder="e.g. https://github.com/user/assets"
             className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-bold outline-none focus:border-brand-orange focus:bg-white transition-all"
           />
-          <p className="text-[8px] font-medium italic text-slate-400 leading-relaxed uppercase tracking-tighter ml-1">
+          <p className="text-[10px] font-medium italic text-slate-400 leading-relaxed ml-1">
             Link external image or font assets for absolute path persistence.
           </p>
         </div>

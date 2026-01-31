@@ -43,6 +43,8 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
         <style id="theme-style"></style>
         <style id="custom-style"></style>
         <style>
+          ::-webkit-scrollbar { display: none; }
+          html { scrollbar-width: none; }
           body { 
             margin: 0; 
             background: #f1f5f9; 

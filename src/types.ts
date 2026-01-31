@@ -68,5 +68,5 @@ export interface HistoryItem {
 export type ThemeType = 'modern' | 'formal' | 'mono' | 'none';
 
 export type ViewState = 'home' | 'docs' | 'editor';
-export type TabState = 'edit' | 'draft' | 'history' | 'library' | 'customize';
+export type TabState = 'edit' | 'toc' | 'draft' | 'history' | 'library' | 'customize';
 

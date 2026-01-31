@@ -76,72 +76,11 @@ export const THEME_CONFIGS: Record<ThemeType, {
     }
 };
 
-export const INITIAL_MARKDOWN = `# Getting Started
-## Create Professional Documents Locally
+import INITIAL_MARKDOWN_CONTENT from './constants/initial.md';
+import GUIDE_MARKDOWN_CONTENT from './constants/guide.md';
 
----
----
-
-### Core Features
-- Full Markdown Support
-- Multiple Design Themes
-- Precise Page Sizing
-
-### Page Breaks
-Add two horizontal rules (---) on consecutive lines to create a clean page break.
-
----
----
-
-### Code Support
-\`\`\`javascript
-const greeting = "Welcome to Dexto";
-console.log(greeting);
-\`\`\`
-`;
-
-export const GUIDE_MARKDOWN = `# 🚀 Interactive Dexto Tutorial
-
-Welcome! This guide is designed to help you master **Dexto** efficiently.
-
-## 🛠 Core Workflow
-
-### 1. Real-time Preview
-As you write on the left, your document updates instantly on the right. This allows for immediate visual confirmation of your layout.
-
-### 2. Precise Page Breaks
-Standard Markdown doesn't natively handle page breaks. Dexto implements a simple custom syntax: type three dashes twice on separate lines like this:
-
----
----
-
-*The line above creates a clean break for a new page in your PDF output.*
-
-### 3. Versions & Snapshots
-Use the **Snapshots** feature in the sidebar to save points in time. You can safely experiment and revert to previous versions if needed.
-
-## 🎨 Professional Styling
-Access the **Settings** icon to switch visual engines:
-- **Modern**: Professional and clean sans-serif.
-- **Formal**: Academic serif for reports and letters.
-- **Mono**: High-contrast layout for technical documentation.
-
-## ✍️ Organization Tools
-- **Notes**: A space for brainstorming and temporary notes that won't appear in your PDF.
-- **Archive**: Manage all your active and saved documents.
-
----
----
-
-## 📄 Finalizing
-When your document is ready:
-1. Select **Export PDF** from the top menu for high-quality production.
-2. Use the **Download** menu to save your work as raw **Markdown**, **HTML**, or a **Word** compatible document.
-
----
-
-*Ready to start your first project? Click "New Document" in the sidebar!*
-`;
+export const INITIAL_MARKDOWN = INITIAL_MARKDOWN_CONTENT;
+export const GUIDE_MARKDOWN = GUIDE_MARKDOWN_CONTENT;
 
 export const THEMES: Record<ThemeType, { label: string; description: string }> = {
     modern: { label: 'Modern', description: 'Clean and contemporary sans-serif design.' },

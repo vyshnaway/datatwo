@@ -29,13 +29,13 @@ const NotesTab: React.FC<NotesTabProps> = ({ onLimitError }) => {
   const { notes, addNote, updateNote, removeNote, user } = useStore();
   const [newNoteTitle, setNewNoteTitle] = useState('');
   const [newNoteContent, setNewNoteContent] = useState('');
-  const [newNoteColor, setNewNoteColor] = useState<NoteColor>('gray');
   const [colorFilter, setColorFilter] = useState<NoteColor | 'all'>('all');
 
   const handleAddNote = (e: React.FormEvent) => {
     e.preventDefault();
     if (newNoteTitle.trim() || newNoteContent.trim()) {
-      const success = addNote(newNoteTitle.trim(), newNoteContent.trim(), newNoteColor);
+      const colorToUse: NoteColor = colorFilter === 'all' ? 'gray' : colorFilter;
+      const success = addNote(newNoteTitle.trim(), newNoteContent.trim(), colorToUse);
       if (success) {
         setNewNoteTitle('');
         setNewNoteContent('');
@@ -57,7 +57,7 @@ const NotesTab: React.FC<NotesTabProps> = ({ onLimitError }) => {
             value={newNoteTitle} 
             onChange={e => setNewNoteTitle(e.target.value)} 
             placeholder="Title..." 
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-blue-500 focus:bg-white transition-all" 
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-brand focus:bg-white transition-all" 
           />
           <div className="relative">
             <textarea 
@@ -65,18 +65,13 @@ const NotesTab: React.FC<NotesTabProps> = ({ onLimitError }) => {
               onChange={e => setNewNoteContent(e.target.value)} 
               placeholder="Thought..." 
               rows={2} 
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium outline-none focus:border-blue-500 focus:bg-white transition-all resize-none" 
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 pr-12 text-xs font-medium outline-none focus:border-brand focus:bg-white transition-all resize-none custom-scrollbar" 
             />
-            <div className="absolute right-2 bottom-2 flex items-center gap-2">
-              <div className="flex items-center gap-1 bg-white/80 backdrop-blur p-1 rounded-full border border-slate-200 shadow-sm">
-                {NOTE_COLORS.map(c => (
-                  <button key={c} type="button" onClick={() => setNewNoteColor(c)} className={`w-3 h-3 rounded-full ${COLOR_MAP[c]} transition-all ${newNoteColor === c ? 'scale-125 ring-2 ring-white ring-offset-1' : 'opacity-40 hover:opacity-100'}`} />
-                ))}
-              </div>
+            <div className="absolute right-2 bottom-2">
               <button 
                 type="submit" 
                 disabled={isNotesAtLimit}
-                className={`w-8 h-8 rounded-lg flex items-center justify-center shadow-lg transition-all ${isNotesAtLimit ? 'bg-slate-300 text-slate-100 cursor-not-allowed' : 'bg-blue-600 text-white hover:bg-blue-700'}`}
+                className={`w-8 h-8 rounded-lg flex items-center justify-center shadow-lg transition-all ${isNotesAtLimit ? 'bg-slate-300 text-slate-100 cursor-not-allowed' : 'bg-brand text-white hover:bg-brand/90 hover:scale-105'}`}
               >
                 <Plus size={16} />
               </button>
@@ -86,10 +81,10 @@ const NotesTab: React.FC<NotesTabProps> = ({ onLimitError }) => {
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 shrink-0">
             <Palette size={12} className="text-slate-400" />
-            <span className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Filter</span>
+            <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wide">Filter</span>
           </div>
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-             <button onClick={() => setColorFilter('all')} className={`whitespace-nowrap px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest transition-all ${colorFilter === 'all' ? 'bg-slate-900 text-white shadow-md' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>All</button>
+             <button onClick={() => setColorFilter('all')} className={`whitespace-nowrap px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide transition-all ${colorFilter === 'all' ? 'bg-slate-900 text-white shadow-md' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>All</button>
              {NOTE_COLORS.map(c => (
                <button key={c} onClick={() => setColorFilter(c)} className={`w-4 h-4 rounded-full ${COLOR_MAP[c]} transition-all ${colorFilter === c ? 'ring-2 ring-slate-900 ring-offset-2 scale-110 shadow-sm' : 'opacity-40 hover:opacity-100'}`} />
              ))}
@@ -100,7 +95,7 @@ const NotesTab: React.FC<NotesTabProps> = ({ onLimitError }) => {
         {filteredNotes.length === 0 ? (
           <div className="py-20 text-center flex flex-col items-center gap-4 text-slate-300">
             <StickyNote size={48} strokeWidth={1} />
-            <p className="text-xs font-bold uppercase tracking-widest">No entries yet</p>
+            <p className="text-xs font-bold uppercase tracking-wide">No entries yet</p>
           </div>
         ) : (
           filteredNotes.map(note => (
@@ -111,10 +106,10 @@ const NotesTab: React.FC<NotesTabProps> = ({ onLimitError }) => {
                 ))}
               </div>
               <div className="flex items-start justify-between gap-4 mb-2">
-                <div className="flex-1 min-w-0">{note.title && <h5 className="text-xs font-black uppercase tracking-tight text-slate-800 line-clamp-1">{note.title}</h5>}</div>
+                <div className="flex-1 min-w-0">{note.title && <h5 className="text-xs font-bold uppercase tracking-tight text-slate-800 line-clamp-1">{note.title}</h5>}</div>
                 <button onClick={() => removeNote(note.id)} className="p-1 text-slate-300 hover:text-red-500 transition-all opacity-0 group-hover:opacity-100"><Trash2 size={14} /></button>
               </div>
-              {note.content && <p className="text-[10px] font-medium leading-relaxed text-slate-600 whitespace-pre-wrap">{note.content}</p>}
+              {note.content && <p className="text-[11px] font-medium leading-relaxed text-slate-600 whitespace-pre-wrap">{note.content}</p>}
             </div>
           ))
         )}

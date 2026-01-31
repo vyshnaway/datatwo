@@ -8,14 +8,14 @@ const AestheticSettings: React.FC = () => {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
-      <label className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] flex items-center gap-2">
-        <Palette size={12} /> STYLE REFINEMENT
+      <label className="text-xs font-bold uppercase text-slate-500 tracking-wider flex items-center gap-2">
+        <Palette size={14} /> STYLE REFINEMENT
       </label>
       
       <div className="space-y-6">
         {THEME_CONFIGS[theme].options.map(opt => (
           <div key={opt.id} className="space-y-2">
-            <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest ml-1">{opt.label}</label>
+            <label className="text-[10px] font-bold uppercase text-slate-400 tracking-wide ml-1">{opt.label}</label>
             {opt.type === 'select' ? (
               <select 
                 value={String(themeOptions[opt.id] || '')} 
