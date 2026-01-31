@@ -17,6 +17,6 @@ Add two horizontal rules (---) on consecutive lines to create a clean page break
 
 ### Code Support
 ```javascript
-const greeting = "Welcome to Dexto";
+const greeting = "Welcome to Dox2";
 console.log(greeting);
 ```

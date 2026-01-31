@@ -32,7 +32,7 @@ const HomeView: React.FC<HomeViewProps> = ({ onStart, onGuide, onImport }) => {
           </h1>
 
           <p className="text-xl md:text-2xl text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
-            Dexto is an elegant studio for transforming raw text into professional, print-ready documents with minimal friction.
+            Instantly Transform raw md/text into print-ready documents.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
@@ -48,7 +48,7 @@ const HomeView: React.FC<HomeViewProps> = ({ onStart, onGuide, onImport }) => {
                 aria-label="Open the interactive guide"
                 className="h-14 px-8 bg-white border border-border text-foreground rounded-full font-medium text-sm hover:bg-sidebar transition-all flex items-center gap-2 shadow-sm"
             >
-              <FileText size={16} className="text-brand" /> Interactive Guide
+              <FileText size={16} className="text-brand" /> Try Walkthrough
             </button>
           </div>
           
@@ -79,7 +79,7 @@ const HomeView: React.FC<HomeViewProps> = ({ onStart, onGuide, onImport }) => {
             }
           ].map((feature, index) => (
             <div key={index} className="p-8 rounded-2xl bg-white border border-border shadow-soft-sm hover:shadow-soft-xl transition-shadow duration-300">
-              <div className="w-12 h-12 bg-sidebar rounded-2xl flex items-center border justify-center mb-6 text-brand" aria-hidden="true">
+              <div className="w-12 h-12 rounded-2xl flex items-center border justify-center mb-6 text-brand" aria-hidden="true">
                 <feature.icon size={24} strokeWidth={1.5} />
               </div>
               <h3 className="text-lg font-serif font-bold text-foreground mb-3">{feature.title}</h3>
@@ -92,7 +92,7 @@ const HomeView: React.FC<HomeViewProps> = ({ onStart, onGuide, onImport }) => {
       {/* FOOTER */}
       <footer className="w-full border-t border-border mt-auto py-12 px-6">
         <div className="font-bold font-serif max-w-6xl mx-auto flex justify-between text-foreground items-center text-xs font-medium tracking-widest">
-          <span>Dexto</span>
+          <span>Dox2</span>
           <span>© {new Date().getFullYear()}</span>
         </div>
       </footer>

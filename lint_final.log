@@ -3,7 +3,7 @@
 > eslint
 
 
-/media/vyshnav/Inventory/Workspace/dexto/src/app/page.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/app/page.tsx
     4:46  warning  'useCallback' is defined but never used                                                                        @typescript-eslint/no-unused-vars
     6:8   warning  'Home' is defined but never used                                                                               @typescript-eslint/no-unused-vars
     6:42  warning  'Circle' is defined but never used                                                                             @typescript-eslint/no-unused-vars
@@ -32,7 +32,7 @@
   225:19  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
   267:26  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/EditorPanel.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/EditorPanel.tsx
    4:3   warning  'Save' is defined but never used                          @typescript-eslint/no-unused-vars
    4:9   warning  'GitBranch' is defined but never used                     @typescript-eslint/no-unused-vars
   33:31  warning  'saveVersion' is assigned a value but never used          @typescript-eslint/no-unused-vars
@@ -43,11 +43,11 @@
   62:9   warning  'isVersionsAtLimit' is assigned a value but never used    @typescript-eslint/no-unused-vars
   64:9   warning  'handleCreateVersion' is assigned a value but never used  @typescript-eslint/no-unused-vars
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/HomeView.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/HomeView.tsx
   55:86   error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
   55:115  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Interstitial.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Interstitial.tsx
   17:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
 
 Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
@@ -56,7 +56,7 @@ Effects are intended to synchronize state between React and external systems suc
 
 Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Interstitial.tsx:17:5
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Interstitial.tsx:17:5
   15 |     if (!isOpen) return;
   16 |
 > 17 |     setCountdown(5);

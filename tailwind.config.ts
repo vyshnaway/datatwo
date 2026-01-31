@@ -13,9 +13,9 @@ const config: Config = {
                 background: "var(--background)",
                 foreground: "var(--foreground)",
                 brand: {
-                    DEFAULT: '#1e40af;', // Vibrant Clay
-                    dark: '#C05621',
-                    light: '#F2D3C9'
+                    DEFAULT: '#1e40af',
+                    dark: '#1e3a8a',
+                    light: '#dbeafe'
                 },
                 canvas: 'var(--canvas)',
                 surface: 'var(--surface)',

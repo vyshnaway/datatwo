@@ -55,7 +55,7 @@ export const THEME_CONFIGS: Record<ThemeType, {
     modern: {
         options: [
             { id: 'fontSize', label: 'Font Size', type: 'select', values: [{ id: 'small', label: 'Small' }, { id: 'medium', label: 'Medium' }, { id: 'large', label: 'Large' }] },
-            { id: 'accentColor', label: 'Accent Color', type: 'select', values: [{ id: 'orange', label: 'Dexto Orange' }, { id: 'blue', label: 'Corporate Blue' }, { id: 'green', label: 'Nature Green' }, { id: 'slate', label: 'Slate Gray' }] },
+            { id: 'accentColor', label: 'Accent Color', type: 'select', values: [{ id: 'orange', label: 'Dox2 Orange' }, { id: 'blue', label: 'Corporate Blue' }, { id: 'green', label: 'Nature Green' }, { id: 'slate', label: 'Slate Gray' }] },
             { id: 'spacing', label: 'Text Density', type: 'select', values: [{ id: 'compact', label: 'Compact' }, { id: 'relaxed', label: 'Relaxed' }] }
         ]
     },

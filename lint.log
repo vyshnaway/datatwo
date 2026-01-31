@@ -3,7 +3,7 @@
 > eslint
 
 
-/media/vyshnav/Inventory/Workspace/dexto/src/app/page.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/app/page.tsx
     4:46  warning  'useCallback' is defined but never used                                                                        @typescript-eslint/no-unused-vars
     6:8   warning  'Home' is defined but never used                                                                               @typescript-eslint/no-unused-vars
     6:42  warning  'Circle' is defined but never used                                                                             @typescript-eslint/no-unused-vars
@@ -32,10 +32,10 @@
   225:19  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
   267:26  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/AdBanner.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/AdBanner.tsx
   33:11  error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/EditorPanel.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/EditorPanel.tsx
    4:3   warning  'Save' is defined but never used                          @typescript-eslint/no-unused-vars
    4:9   warning  'GitBranch' is defined but never used                     @typescript-eslint/no-unused-vars
   33:31  warning  'saveVersion' is assigned a value but never used          @typescript-eslint/no-unused-vars
@@ -46,11 +46,11 @@
   62:9   warning  'isVersionsAtLimit' is assigned a value but never used    @typescript-eslint/no-unused-vars
   64:9   warning  'handleCreateVersion' is assigned a value but never used  @typescript-eslint/no-unused-vars
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/HomeView.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/HomeView.tsx
   55:86   error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
   55:115  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Interstitial.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Interstitial.tsx
   16:7    error  Error: Calling setState synchronously within an effect can trigger cascading renders
 
 Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
@@ -59,7 +59,7 @@ Effects are intended to synchronize state between React and external systems suc
 
 Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Interstitial.tsx:16:7
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Interstitial.tsx:16:7
   14 |   useEffect(() => {
   15 |     if (!isOpen) {
 > 16 |       setCountdown(5);
@@ -70,7 +70,7 @@ Calling setState synchronously within an effect body causes cascading renders th
   63:63   error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            react/no-unescaped-entities
   63:144  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            react/no-unescaped-entities
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx
    4:34  warning  'Info' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
    4:40  warning  'Crown' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
    5:40  warning  'Upload' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
@@ -81,7 +81,7 @@ Calling setState synchronously within an effect body causes cascading renders th
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:47:10
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:47:10
   45 |     <aside className="shrink-0 bg-surface border-r border-slate-200 flex flex-col items-center py-2 gap-2 z-40 px-1">
   46 |       <div className="w-full flex flex-col">
 > 47 |         <ActionIcon icon={FileText} active={activeTab === 'edit'} onClick={() => setActiveTab('edit')} label="Editor" />
@@ -90,7 +90,7 @@ Components created during render will reset their state each time they are creat
   49 |         <ActionIcon icon={Settings2} active={activeTab === 'customize'} onClick={() => setActiveTab('customize')} label="Customize" />
   50 |         <ActionIcon icon={History} active={activeTab === 'history'} onClick={() => setActiveTab('history')} label="Snapshots" />
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -116,7 +116,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:48:10
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:48:10
   46 |       <div className="w-full flex flex-col">
   47 |         <ActionIcon icon={FileText} active={activeTab === 'edit'} onClick={() => setActiveTab('edit')} label="Editor" />
 > 48 |         <ActionIcon icon={StickyNote} active={activeTab === 'draft'} onClick={() => setActiveTab('draft')} label="Journal" />
@@ -125,7 +125,7 @@ Components created during render will reset their state each time they are creat
   50 |         <ActionIcon icon={History} active={activeTab === 'history'} onClick={() => setActiveTab('history')} label="Snapshots" />
   51 |       </div>
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -151,7 +151,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:49:10
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:49:10
   47 |         <ActionIcon icon={FileText} active={activeTab === 'edit'} onClick={() => setActiveTab('edit')} label="Editor" />
   48 |         <ActionIcon icon={StickyNote} active={activeTab === 'draft'} onClick={() => setActiveTab('draft')} label="Journal" />
 > 49 |         <ActionIcon icon={Settings2} active={activeTab === 'customize'} onClick={() => setActiveTab('customize')} label="Customize" />
@@ -160,7 +160,7 @@ Components created during render will reset their state each time they are creat
   51 |       </div>
   52 |
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -186,7 +186,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:50:10
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:50:10
   48 |         <ActionIcon icon={StickyNote} active={activeTab === 'draft'} onClick={() => setActiveTab('draft')} label="Journal" />
   49 |         <ActionIcon icon={Settings2} active={activeTab === 'customize'} onClick={() => setActiveTab('customize')} label="Customize" />
 > 50 |         <ActionIcon icon={History} active={activeTab === 'history'} onClick={() => setActiveTab('history')} label="Snapshots" />
@@ -195,7 +195,7 @@ Components created during render will reset their state each time they are creat
   52 |
   53 |       <div className="flex-1" />
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -221,7 +221,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:57:13
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:57:13
   55 |       <div className="w-full flex flex-col">
   56 |         <div className="relative mb-2 flex flex-col gap-1 items-center border-b border-slate-200 pb-2">
 > 57 |            <ActionIcon icon={SidebarIcon} active={viewMode === 'editor'} onClick={() => setViewMode('editor')} label="Editor Mode" />
@@ -230,7 +230,7 @@ Components created during render will reset their state each time they are creat
   59 |            <ActionIcon icon={Monitor} active={viewMode === 'preview'} onClick={() => setViewMode('preview')} label="Preview Mode" />
   60 |         </div>
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -256,7 +256,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:58:13
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:58:13
   56 |         <div className="relative mb-2 flex flex-col gap-1 items-center border-b border-slate-200 pb-2">
   57 |            <ActionIcon icon={SidebarIcon} active={viewMode === 'editor'} onClick={() => setViewMode('editor')} label="Editor Mode" />
 > 58 |            <ActionIcon icon={Columns} active={viewMode === 'mixed'} onClick={() => setViewMode('mixed')} label="Split View" />
@@ -265,7 +265,7 @@ Components created during render will reset their state each time they are creat
   60 |         </div>
   61 |
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -291,7 +291,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:59:13
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:59:13
   57 |            <ActionIcon icon={SidebarIcon} active={viewMode === 'editor'} onClick={() => setViewMode('editor')} label="Editor Mode" />
   58 |            <ActionIcon icon={Columns} active={viewMode === 'mixed'} onClick={() => setViewMode('mixed')} label="Split View" />
 > 59 |            <ActionIcon icon={Monitor} active={viewMode === 'preview'} onClick={() => setViewMode('preview')} label="Preview Mode" />
@@ -300,7 +300,7 @@ Components created during render will reset their state each time they are creat
   61 |
   62 |         <div className="relative" ref={exportMenuRef}>
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -326,7 +326,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:63:11
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:63:11
   61 |
   62 |         <div className="relative" ref={exportMenuRef}>
 > 63 |          <ActionIcon icon={Save} onClick={saveVersion} label="Save Progress" />
@@ -335,7 +335,7 @@ Components created during render will reset their state each time they are creat
   65 |             icon={GitBranch}
   66 |             onClick={() => createVersion()}
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -361,7 +361,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:64:11
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:64:11
   62 |         <div className="relative" ref={exportMenuRef}>
   63 |          <ActionIcon icon={Save} onClick={saveVersion} label="Save Progress" />
 > 64 |          <ActionIcon
@@ -370,7 +370,7 @@ Components created during render will reset their state each time they are creat
   66 |             onClick={() => createVersion()}
   67 |             label={isVersionsAtLimit ? "Limit Reached" : "Capture Snapshot"}
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -396,7 +396,7 @@ Components created during render will reset their state each time they are creat
 
 Components created during render will reset their state each time they are created. Declare components outside of render.
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:69:12
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:69:12
   67 |             label={isVersionsAtLimit ? "Limit Reached" : "Capture Snapshot"}
   68 |          />
 > 69 |           <ActionIcon icon={Download} onClick={() => setIsExportOpen(!isExportOpen)} label="Export Output" active={isExportOpen} />
@@ -405,7 +405,7 @@ Components created during render will reset their state each time they are creat
   71 |             <div className="absolute left-full bottom-0 mb-[-4px] ml-3 w-56 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-[70] animate-in fade-in slide-in-from-left-2 duration-200">
   72 |               <div className="px-3 py-2 border-b border-slate-100 mb-1"><span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Document Export</span></div>
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/Sidebar.tsx:35:118
+/media/vyshnav/Inventory/Workspace/dox2/src/components/Sidebar.tsx:35:118
   33 |   }, []);
   34 |
 > 35 |   const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; label: string; badge?: boolean }> = ({ icon: Icon, active, onClick, label, badge }) => (
@@ -428,10 +428,10 @@ Components created during render will reset their state each time they are creat
   44 |   return (
   45 |     <aside className="shrink-0 bg-surface border-r border-slate-200 flex flex-col items-center py-2 gap-2 z-40 px-1">                                            react-hooks/static-components
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/auth/AuthForm.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/auth/AuthForm.tsx
   66:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
-/media/vyshnav/Inventory/Workspace/dexto/src/components/editor/LibraryTab.tsx
+/media/vyshnav/Inventory/Workspace/dox2/src/components/editor/LibraryTab.tsx
    3:19  warning  'ExternalLink' is defined but never used  @typescript-eslint/no-unused-vars
   18:34  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
   34:43  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any

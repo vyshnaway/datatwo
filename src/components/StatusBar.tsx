@@ -43,7 +43,7 @@ const StatusBar: React.FC<StatusBarProps> = ({ activeTab }) => {
           </span>
         </div>
         <div className="flex items-center gap-2">
-            <span className="text-[9px] font-bold text-slate-300 uppercase tracking-widest">Dexto Engine v1.1</span>
+            <span className="text-[9px] font-bold text-slate-300 uppercase tracking-widest">Dox2 Engine v1.1</span>
         </div>
     </div>
   );

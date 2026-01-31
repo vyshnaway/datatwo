@@ -59,11 +59,11 @@ const Interstitial: React.FC<InterstitialProps> = ({ isOpen, onComplete, onCance
             <div className="aspect-video bg-slate-200 rounded-lg flex items-center justify-center">
               <span className="text-slate-400 font-medium">Partner Announcement</span>
             </div>
-            <p className="mt-3 text-sm text-slate-500 italic">&quot;Upgrade to Dexto Pro for a 1,000,000 character allowance and ad-free experience.&quot;</p>
+            <p className="mt-3 text-sm text-slate-500 italic">&quot;Upgrade to Dox2 Pro for a 1,000,000 character allowance and ad-free experience.&quot;</p>
           </div>
 
           <p className="text-xs text-slate-400">
-            Dexto provides high-quality PDF conversion for free. 
+            Dox2 provides high-quality PDF conversion for free. 
             Ads help us maintain zero-cost servers for you.
           </p>
         </div>

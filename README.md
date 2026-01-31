@@ -1,8 +1,8 @@
-# Dexto - Markdown to PDF Studio
+# Dox2 - Markdown to PDF Studio
 
-**Dexto** is a high-performance, browser-based environment designed to transform raw Markdown into professional, print-ready PDF documents instantly. Built for developers, technical writers, and minimalists who demand pixel-perfect control over their documentation.
+**Dox2** is a high-performance, browser-based environment designed to transform raw Markdown into professional, print-ready PDF documents instantly. Built for developers, technical writers, and minimalists who demand pixel-perfect control over their documentation.
 
-![Dexto Studio](https://placehold.co/1200x600/0e1217/FF9F43?text=DEXTO+STUDIO+PREVIEW)
+![Dox2 Studio](https://placehold.co/1200x600/0e1217/FF9F43?text=Dox2+STUDIO+PREVIEW)
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 🏗️ Tech Stack
 
-Dexto is engineered with a focus on performance and modern standards:
+Dox2 is engineered with a focus on performance and modern standards:
 
 - **Framework**: [Next.js 15](https://nextjs.org/) (App Router, Turbopack)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (Oxide engine)
@@ -47,8 +47,8 @@ Dexto is engineered with a focus on performance and modern standards:
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/yourusername/dexto.git
-   cd dexto
+   git clone https://github.com/yourusername/dox2.git
+   cd dox2
    ```
 
 2. **Install dependencies**:
@@ -73,8 +73,8 @@ Dexto is engineered with a focus on performance and modern standards:
 
 ## 🎨 Visual System
 
-Dexto uses a custom design system centered around **Brand Orange** (#FF9F43) and deep slate backgrounds, providing a high-contrast, focus-driven environment.
+Dox2 uses a custom design system centered around **Brand Orange** (#FF9F43) and deep slate backgrounds, providing a high-contrast, focus-driven environment.
 
 ---
 
-© 2026 Dexto Utilities. MIT License.
+© 2026 Dox2. MIT License.

@@ -17,22 +17,22 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Dexto | Professional Markdown to PDF Studio',
-  description: 'Convert Markdown to beautiful, print-ready PDF documents with Dexto Studio. Customize typography, layout, and themes instantly in your browser.',
+  title: 'Dox2 | Professional Markdown to PDF Studio',
+  description: 'Convert Markdown to beautiful, print-ready PDF documents with Dox2 Studio. Customize typography, layout, and themes instantly in your browser.',
   keywords: ['markdown', 'pdf', 'converter', 'studio', 'typography', 'print', 'export', 'document', 'editor'],
-  authors: [{ name: 'Dexto Team' }],
+  authors: [{ name: 'Dox2 Team' }],
   robots: 'index, follow',
   openGraph: {
-    title: 'Dexto | Professional Markdown to PDF Studio',
+    title: 'Dox2 | Professional Markdown to PDF Studio',
     description: 'Transform raw Markdown into professional, print-ready PDF documents instantly. Visual editor with live preview.',
-    url: 'https://dexto.press',
-    siteName: 'Dexto Studio',
+    url: 'https://dox2.press',
+    siteName: 'Dox2 Studio',
     images: [
       {
-        url: 'https://placehold.co/1200x630/0e1217/FF9F43?text=DEXTO+STUDIO',
+        url: 'https://placehold.co/1200x630/0e1217/FF9F43?text=DOX2+STUDIO',
         width: 1200,
         height: 630,
-        alt: 'Dexto Studio Interface Preview',
+        alt: 'Dox2 Studio Interface Preview',
       },
     ],
     locale: 'en_US',
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dexto | Professional Markdown to PDF Studio',
+    title: 'Dox2 | Professional Markdown to PDF Studio',
     description: 'Convert Markdown to beautiful, print-ready PDF documents instantly.',
-    images: ['https://placehold.co/1200x630/0e1217/FF9F43?text=DEXTO+STUDIO'],
+    images: ['https://placehold.co/1200x630/0e1217/FF9F43?text=DOX2+STUDIO'],
   },
 };
 

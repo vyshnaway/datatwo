@@ -38,7 +38,7 @@ const Header: React.FC<HeaderProps> = ({
                     className="flex items-center gap-2 pr-4 cursor-pointer group hover:opacity-80 transition-opacity" 
                     onClick={() => setCurrentView('home')}
                 >
-                    <span className="font-serif font-black text-2xl text-foreground tracking-tight">Dexto</span>
+                    <span className="font-serif font-black text-2xl text-foreground tracking-tight">Dox2</span>
                 </div>
                 
                 <div className="h-6 w-px bg-border mx-1 hidden md:block" />

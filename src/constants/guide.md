@@ -1,6 +1,6 @@
-# 🚀 Interactive Dexto Tutorial
+# 🚀 Interactive Dox2 Tutorial
 
-Welcome! This guide is designed to help you master **Dexto** efficiently.
+Welcome! This guide is designed to help you master **Dox2** efficiently.
 
 ## 🛠 Core Workflow
 
@@ -8,7 +8,7 @@ Welcome! This guide is designed to help you master **Dexto** efficiently.
 As you write on the left, your document updates instantly on the right. This allows for immediate visual confirmation of your layout.
 
 ### 2. Precise Page Breaks
-Standard Markdown doesn't natively handle page breaks. Dexto implements a simple custom syntax: type three dashes twice on separate lines like this:
+Standard Markdown doesn't natively handle page breaks. Dox2 implements a simple custom syntax: type three dashes twice on separate lines like this:
 
 ---
 ---
