@@ -26,7 +26,7 @@ export default function App() {
   const { 
     markdown, theme, themeOptions, pageSize, viewMode, customDimensions,
     setMarkdown, createVersion, history, activeHistoryId,
-    loadFromHistory, newDocument
+    loadFromHistory, newDocument, createGuide, importDocument
   } = useStore();
 
   const [parsedHtml, setParsedHtml] = useState('');
@@ -103,8 +103,15 @@ export default function App() {
   };
 
   const handleGuide = () => {
-    setMarkdown(INITIAL_GUIDE_MARKDOWN);
-    setCurrentView('editor');
+    const success = createGuide();
+    if (success) {
+        setCurrentView('editor');
+        setActiveTab('edit');
+    } else {
+        // Using existing global error mechanism
+        const { user } = useStore.getState();
+        setGlobalError(`Document limit reached (${user.tier.maxDocs}). Upgrade for more.`);
+    }
   };
 
   const handleNewDocument = () => {
@@ -114,7 +121,6 @@ export default function App() {
       setActiveTab('edit');
       setCurrentView('editor');
     } else {
-       // Start of logic change
        const { user } = useStore.getState();
        setGlobalError(`Document limit reached (${user.tier.maxDocs}). Upgrade for more.`);
     }
@@ -132,8 +138,15 @@ export default function App() {
         const reader = new FileReader();
         reader.onload = (ev) => {
            const content = ev.target?.result as string;
-           setMarkdown(content);
-           createVersion();
+           const success = importDocument(content);
+           if (success) {
+               createVersion();
+               setCurrentView('editor');
+               setActiveTab('edit');
+           } else {
+               const { user } = useStore.getState();
+               setGlobalError(`Document limit reached (${user.tier.maxDocs}). Upgrade for more.`);
+           }
         };
         reader.readAsText(file);
       }
@@ -192,7 +205,7 @@ export default function App() {
 
       {currentView === 'editor' ? (
         <div className="flex-1 flex flex-col overflow-hidden relative">
-          <div className="flex-1 flex overflow-hidden relative">
+          <div className="flex-1 flex overflow-hidden relative border-y border-border">
               <Sidebar 
                 activeTab={activeTab} 
                 setActiveTab={setActiveTab} 
@@ -203,7 +216,7 @@ export default function App() {
             
             {(viewMode === 'editor' || viewMode === 'mixed') && (
               <div 
-                className={`relative h-full flex flex-col transition-all duration-300 ease-out ${viewMode === 'editor' ? 'w-full' : ''}`}
+                className={`relative h-full flex flex-col ${isResizing ? 'transition-none' : 'transition-all duration-300 ease-out'} ${viewMode === 'editor' ? 'w-full' : ''}`}
                 style={{ width: viewMode === 'mixed' ? panelWidth : '100%' }}
               >
                  <EditorPanel 

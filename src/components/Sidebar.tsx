@@ -60,7 +60,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, handleExport
   }, []);
 
   return (
-    <aside className="shrink-0 bg-sidebar border-r border-border flex flex-col items-center py-4 gap-4 z-40 px-3 w-[68px] overflow-visible">
+    <aside className="shrink-0 flex flex-col items-center py-4 gap-4 z-40 px-2 w-14 overflow-visible">
       <div className="w-full flex flex-col items-center gap-2">
         <ActionIcon icon={FileText} active={activeTab === 'edit'} onClick={() => setActiveTab('edit')} label="Editor" disabled={isLibrary} />
         <ActionIcon icon={List} active={activeTab === 'toc'} onClick={() => setActiveTab('toc')} label="Table of Contents" disabled={isLibrary} />
@@ -69,7 +69,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, handleExport
         <ActionIcon icon={History} active={activeTab === 'history'} onClick={() => setActiveTab('history')} label="Snapshots" disabled={isLibrary} />
       </div>
 
-      <div className="flex-1 w-px bg-gradient-to-b from-transparent via-border to-transparent my-2" />
+      <div className="flex-1 w-px bg-linear-to-b from-transparent via-border to-transparent my-2 opacity-50" />
 
       <div className="w-full flex flex-col items-center gap-2">
 

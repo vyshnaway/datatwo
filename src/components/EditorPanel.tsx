@@ -79,7 +79,7 @@ const EditorPanel: React.FC<EditorPanelProps> = ({
   }, [limitError]);
 
   return (
-    <div className="flex h-full flex-col bg-surface border-r border-border min-h-0 shadow-[20px_0_50px_rgba(0,0,0,0.02)] z-10" style={{ width: typeof panelWidth === 'number' ? `${panelWidth}px` : panelWidth }}>
+    <div className="flex h-full flex-col bg-surface border-l border-border min-h-0 shadow-[20px_0_50px_rgba(0,0,0,0.02)] z-10" style={{ width: typeof panelWidth === 'number' ? `${panelWidth}px` : panelWidth }}>
       {/* Header */}
       <div className="h-16 border-b border-border flex items-center px-6 shrink-0 bg-surface/80 backdrop-blur-sm gap-4 relative z-20">
         {activeTab === 'library' || activeTab === 'customize' || activeTab === 'history' ? (

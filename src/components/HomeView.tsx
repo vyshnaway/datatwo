@@ -31,8 +31,8 @@ const HomeView: React.FC<HomeViewProps> = ({ onStart, onGuide, onImport }) => {
             </span>.
           </h1>
 
-          <p className="text-xl md:text-2xl text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
-            Instantly Transform raw md/text into print-ready documents.
+          <p className="text-xl md:text-2xl text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed ">
+            Transform md/text to print-ready docs.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">

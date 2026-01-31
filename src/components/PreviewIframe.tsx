@@ -64,12 +64,49 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
             width: 210mm; /* Default A4 */
             min-height: 297mm;
             overflow: hidden;
+            position: relative;
+          }
+          
+          /* Auto Page Break Visual Guide (Screen Only) */
+          @media screen {
+            #preview-root {
+               /* Create a dashed line every --page-height */
+               background-image: linear-gradient(to bottom, transparent calc(100% - 1px), #e2e8f0 calc(100% - 1px));
+               background-size: 100% var(--page-height, 297mm);
+               background-repeat: repeat-y;
+            }
           }
           /* Ensure code blocks look good */
           pre code.hljs {
             padding: 1.5rem;
             border-radius: 0.75rem;
             font-size: 0.9em;
+          }
+
+          /* Page Break Styling */
+          .html2pdf__page-break {
+            page-break-after: always;
+            break-after: page;
+            height: 0;
+            margin: 0;
+            border: none;
+          }
+
+          @media screen {
+            .html2pdf__page-break {
+              height: 30px;
+              margin: 40px -20mm;
+              background: #f8fafc;
+              position: relative;
+              border-top: 2px dashed #e2e8f0;
+              border-bottom: 2px dashed #e2e8f0;
+              display: block;
+            }
+            .html2pdf__page-break::after {
+              content: '✂️ PAGE BREAK';
+              position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+              font-size: 11px; font-weight: 900; color: #94a3b8; background: #f8fafc; padding: 0 15px;
+            }
           }
         </style>
       </head>
@@ -148,13 +185,29 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
         previewRoot.innerHTML = html;
       }
       
+      let heightVal = '297mm'; // Default A4
       if (pageSize === 'custom') {
+        heightVal = `${customDimensions.height}mm`;
         previewRoot.style.width = `${customDimensions.width}mm`;
-        previewRoot.style.minHeight = `${customDimensions.height}mm`;
+        previewRoot.style.minHeight = heightVal;
       } else {
         previewRoot.style.width = '';
         previewRoot.style.minHeight = '';
+        
+        // Map other sizes
+        const sizeMap: Record<string, string> = {
+            'a4': '297mm',
+            'letter': '279.4mm',
+            'legal': '355.6mm',
+            'tabloid': '431.8mm',
+            'a3': '420mm',
+            'a5': '210mm'
+        };
+        if (sizeMap[pageSize]) heightVal = sizeMap[pageSize];
       }
+
+      // Set CSS Variable for page height to drive the visual guide
+      previewRoot.style.setProperty('--page-height', heightVal);
     }
   }, [html, theme, themeOptions, pageSize, customDimensions, customCSS, isReady]);
 

@@ -2,12 +2,21 @@
 import { useState, useRef, useEffect } from 'react';
 
 const PANEL_MIN_WIDTH = 320;
-const PANEL_MAX_WIDTH = 800;
+const PANEL_MAX_WIDTH = 1600;
 
 export const useResize = (initialWidth: number = 450) => {
+    // Start with a safe default, then sync to window on mount
     const [panelWidth, setPanelWidth] = useState(initialWidth);
     const [isResizing, setIsResizing] = useState(false);
     const resizeRef = useRef<{ startX: number, startWidth: number } | null>(null);
+
+    // Initial 50% width
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const halfScreen = window.innerWidth / 2;
+            setPanelWidth(Math.min(Math.max(halfScreen, PANEL_MIN_WIDTH), PANEL_MAX_WIDTH));
+        }
+    }, []);
 
     useEffect(() => {
         const handleMouseMove = (e: MouseEvent) => {

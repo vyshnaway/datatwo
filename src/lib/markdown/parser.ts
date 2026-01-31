@@ -14,7 +14,7 @@ export function normalizeMarkdown(input: string): string {
 
     // 1. Implementation of custom page break: 
     // Looks for two HRs separated by optional whitespace/newlines
-    processed = processed.replace(/^\s*---\s*\n\s*---\s*$/gm, '<div class="html2pdf__page-break"></div>');
+    processed = processed.replace(/^\s*---\s*[\r\n]+\s*---\s*$/gm, '<div class="html2pdf__page-break"></div>');
 
     // 2. Standard normalization - ensure lists and bold/italic are clean
     processed = processed

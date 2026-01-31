@@ -58,6 +58,50 @@ const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
     };
   }, []);
 
+  useEffect(() => {
+    if (!canvasContainerRef.current) return;
+
+    const calculateFit = () => {
+        const containerW = canvasContainerRef.current?.clientWidth || 0;
+        if (containerW === 0) return;
+
+        // Calculate visual width of the page in pixels (at 100% zoom)
+        // 1mm = 3.7795px
+        let contentWidthMm = 210; 
+        if (pageSize === 'custom') {
+            contentWidthMm = customDimensions.width;
+        } else {
+            const sizeMap: Record<string, number> = {
+                'a4': 210, 'letter': 215.9, 'legal': 215.9,
+                'tabloid': 279.4, 'a3': 297, 'a5': 148
+            };
+            contentWidthMm = sizeMap[pageSize] || 210;
+        }
+        
+        // Add 80px for margins/shadows (20mm padding ~75px + shadow)
+        const baseContentWidthPx = (contentWidthMm * 3.7795) + 80;
+        
+        // Current visual width
+        const currentVisualWidth = baseContentWidthPx * previewZoom;
+
+        // If content is wider than container, scale down
+        if (currentVisualWidth > containerW) {
+            const newZoom = (containerW / baseContentWidthPx) * 0.95; // 5% buffer
+            setPreviewZoom(Math.max(0.1, newZoom));
+        }
+    };
+
+    const observer = new ResizeObserver(() => {
+         // Use requestAnimationFrame to avoid ResizeObserver loop error
+         requestAnimationFrame(calculateFit);
+    });
+    
+    observer.observe(canvasContainerRef.current);
+    calculateFit(); // Initial check
+
+    return () => observer.disconnect();
+  }, [pageSize, customDimensions, previewZoom, setPreviewZoom]);
+
   const handleCanvasWheel = (e: React.WheelEvent) => {
     if (e.ctrlKey || e.metaKey || isSpacePressed) {
       e.preventDefault();

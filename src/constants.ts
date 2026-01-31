@@ -5,10 +5,10 @@ export const TIERS: Record<string, UserTier> = {
     anonymous: {
         id: 'anonymous',
         dailyLimit: 3,
-        charLimit: 100000,
-        maxDocs: 3,
-        maxVersionsPerDoc: 3,
-        maxNotes: 10,
+        charLimit: 50000,
+        maxDocs: 1,
+        maxVersionsPerDoc: 1,
+        maxNotes: 0,
         availableThemes: ['modern'],
         hasAds: true
     },
