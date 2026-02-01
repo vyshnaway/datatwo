@@ -1,44 +1,34 @@
-
 import { useState, useRef, useEffect } from 'react';
 
-const PANEL_MIN_WIDTH = 320;
-const PANEL_MAX_WIDTH = 1600;
+const MIN_PERCENT = 20;
+const MAX_PERCENT = 80;
 
-export const useResize = (initialWidth: number = 450) => {
-    // Start with a safe default, then sync to window on mount
-    const [panelWidth, setPanelWidth] = useState(initialWidth);
+export const useResize = (initialPercent: number = 50) => {
+    // State stores percentage (0-100)
+    const [widthPercentage, setWidthPercentage] = useState(initialPercent);
     const [isResizing, setIsResizing] = useState(false);
-    const resizeRef = useRef<{ startX: number, startWidth: number } | null>(null);
 
-    // Initial 50% width
-    useEffect(() => {
-        if (typeof window !== 'undefined') {
-            const halfScreen = window.innerWidth / 2;
-            setPanelWidth(Math.min(Math.max(halfScreen, PANEL_MIN_WIDTH), PANEL_MAX_WIDTH));
-        }
-    }, []);
+    // We store the starting mouse X and the starting percentage
+    const resizeRef = useRef<{ startX: number, startPercent: number } | null>(null);
+
+    // Initial width logic removed as we default to 50%
 
     useEffect(() => {
         const handleMouseMove = (e: MouseEvent) => {
             if (!isResizing || !resizeRef.current) return;
 
             const currentWindowWidth = window.innerWidth;
-            const sidebarWidth = 60; // Approx
-            const availableWidth = currentWindowWidth - sidebarWidth;
+            const sidebarWidth = 60; // Approx logic
+            const availableSpace = currentWindowWidth - sidebarWidth;
 
-            const minEditor = availableWidth * 0.20;
-            const maxEditor = availableWidth * 0.80; // Reserves 20% for preview
+            const deltaPx = e.clientX - resizeRef.current.startX;
+            const deltaPercent = (deltaPx / availableSpace) * 100;
 
-            const delta = e.clientX - resizeRef.current.startX;
-            const absoluteNewWidth = resizeRef.current.startWidth + delta;
+            const newPercent = resizeRef.current.startPercent + deltaPercent;
 
-            // Apply 20% rules
-            // Ideally also respect pixel min/max if needed, but per user request:
-            // "no max width limit" (for editor, but constrained by preview min width)
+            const constrained = Math.min(Math.max(newPercent, MIN_PERCENT), MAX_PERCENT);
 
-            const constrainedWidth = Math.min(Math.max(absoluteNewWidth, minEditor), maxEditor);
-
-            setPanelWidth(constrainedWidth);
+            setWidthPercentage(constrained);
         };
 
         const handleMouseUp = () => {
@@ -59,18 +49,18 @@ export const useResize = (initialWidth: number = 450) => {
 
     const handleStartResize = (e: React.MouseEvent) => {
         setIsResizing(true);
-        resizeRef.current = { startX: e.clientX, startWidth: panelWidth };
+        resizeRef.current = { startX: e.clientX, startPercent: widthPercentage };
     };
 
     const handleResizeReset = () => {
-        setPanelWidth(450);
+        setWidthPercentage(50);
     };
 
     return {
-        panelWidth,
+        panelWidth: `${widthPercentage}%`, // Return CSS string
         isResizing,
         handleStartResize,
         handleResizeReset,
-        setPanelWidth
+        setPanelWidth: (w: number | string) => setWidthPercentage(typeof w === 'number' ? w : parseFloat(w))
     };
 };

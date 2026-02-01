@@ -5,12 +5,12 @@ import {
 } from 'lucide-react';
 
 interface HomeViewProps {
-  onStart: () => void;
+  onLibrary: () => void;
   onGuide: () => void;
   onImport: () => void;
 }
 
-const HomeView: React.FC<HomeViewProps> = ({ onStart, onGuide, onImport }) => {
+const HomeView: React.FC<HomeViewProps> = ({ onLibrary, onGuide, onImport }) => {
   return (
     <main className="flex flex-col items-center w-full min-h-screen bg-background text-foreground selection:bg-brand/20">
       
@@ -52,8 +52,8 @@ const HomeView: React.FC<HomeViewProps> = ({ onStart, onGuide, onImport }) => {
             </button>
           </div>
           
-          <button onClick={onStart} className="mt-6 text-slate-400 hover:text-brand text-xs font-semibold uppercase tracking-widest border-b border-transparent hover:border-brand transition-all pb-0.5">
-            Or start from scratch
+          <button onClick={onLibrary} className="mt-6 text-slate-400 hover:text-brand text-xs font-semibold uppercase tracking-widest border-b border-transparent hover:border-brand transition-all pb-0.5">
+            Checkout Library
           </button>
         </div>
       </header>

@@ -14,12 +14,13 @@ interface PreviewCanvasProps {
   error: string | null;
   setError: (err: string | null) => void;
   isResizing: boolean;
+  isVisible: boolean; // Added
 }
 
 import { useStore } from '../store/useStore';
 
 const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ 
-  parsedHtml, theme, themeOptions, pageSize, customDimensions, customCSS, error, setError, isResizing 
+  parsedHtml, theme, themeOptions, pageSize, customDimensions, customCSS, error, setError, isResizing, isVisible
 }) => {
   const { previewZoom, setPreviewZoom } = useStore();
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
@@ -28,17 +29,42 @@ const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
   const lastMousePos = useRef({ x: 0, y: 0 });
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
+  const calculateFitZoom = () => {
+    const containerW = canvasContainerRef.current?.clientWidth || 0;
+    if (containerW === 0) return 0.85;
+
+    let contentWidthMm = 210; 
+    if (pageSize === 'custom') {
+        contentWidthMm = customDimensions.width;
+    } else {
+        const sizeMap: Record<string, number> = {
+            'a4': 210, 'letter': 215.9, 'legal': 215.9,
+            'tabloid': 279.4, 'a3': 297, 'a5': 148
+        };
+        contentWidthMm = sizeMap[pageSize] || 210;
+    }
+    
+    // Add 80px for margins/shadows
+    const baseContentWidthPx = (contentWidthMm * 3.7795) + 80;
+    
+    // Fit Width with 5% buffer
+    return (containerW / baseContentWidthPx) * 0.95;
+  };
+
+  const fitToWidth = () => {
+       const z = calculateFitZoom();
+       setPreviewZoom(Math.max(0.1, z));
+       setPanOffset({ x: 0, y: 0 });
+  };
+
   const resetCanvas = () => {
-    setPreviewZoom(0.85);
-    setPanOffset({ x: 0, y: 0 });
+    fitToWidth();
   };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Avoid capturing space if typing in input
       const target = e.target as HTMLElement;
       if (e.code === 'Space' && target.tagName !== 'TEXTAREA' && target.tagName !== 'INPUT') {
-        // Prevent page scroll if not typing
         e.preventDefault();
         setIsSpacePressed(true);
       }
@@ -58,49 +84,25 @@ const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
     };
   }, []);
 
+  // Auto-fit on Visibility Change or Page Size Change
   useEffect(() => {
-    if (!canvasContainerRef.current) return;
-
-    const calculateFit = () => {
-        const containerW = canvasContainerRef.current?.clientWidth || 0;
-        if (containerW === 0) return;
-
-        // Calculate visual width of the page in pixels (at 100% zoom)
-        // 1mm = 3.7795px
-        let contentWidthMm = 210; 
-        if (pageSize === 'custom') {
-            contentWidthMm = customDimensions.width;
-        } else {
-            const sizeMap: Record<string, number> = {
-                'a4': 210, 'letter': 215.9, 'legal': 215.9,
-                'tabloid': 279.4, 'a3': 297, 'a5': 148
-            };
-            contentWidthMm = sizeMap[pageSize] || 210;
-        }
-        
-        // Add 80px for margins/shadows (20mm padding ~75px + shadow)
-        const baseContentWidthPx = (contentWidthMm * 3.7795) + 80;
-        
-        // Current visual width
-        const currentVisualWidth = baseContentWidthPx * previewZoom;
-
-        // If content is wider than container, scale down
-        if (currentVisualWidth > containerW) {
-            const newZoom = (containerW / baseContentWidthPx) * 0.95; // 5% buffer
-            setPreviewZoom(Math.max(0.1, newZoom));
-        }
-    };
-
-    const observer = new ResizeObserver(() => {
-         // Use requestAnimationFrame to avoid ResizeObserver loop error
-         requestAnimationFrame(calculateFit);
-    });
-    
-    observer.observe(canvasContainerRef.current);
-    calculateFit(); // Initial check
-
-    return () => observer.disconnect();
-  }, [pageSize, customDimensions, previewZoom, setPreviewZoom]);
+    if (isVisible) {
+         // Allow layout paint
+         requestAnimationFrame(() => {
+             fitToWidth();
+         });
+    }
+  }, [isVisible, pageSize, customDimensions]);
+  
+  // Optional: Auto-fit on window resize if desired, but user might confuse it with manual zoom.
+  // User only asked for "initially" and "reset".
+  // The ResizeObserver was doing Shrink-Only check.
+  // I'll keep a ResizeObserver that only ensures we don't overflow if window shrinks drastically?
+  // Or just rely on "Initially" per request. "while toggling open... initially".
+  // "limit zoom scale to that size on reset zoom"
+  // I will omit the continuous ResizeObserver for now to respect "Manual Control" unless specifically requested to keep auto-scaling.
+  // The user complained about previous scaling issues.
+  // I'll stick to: Open -> Fit. Reset -> Fit. Keep manual otherwise.
 
   const handleCanvasWheel = (e: React.WheelEvent) => {
     if (e.ctrlKey || e.metaKey || isSpacePressed) {

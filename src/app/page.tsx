@@ -222,7 +222,7 @@ export default function App() {
                  <EditorPanel 
                    activeTab={activeTab} 
                    setActiveTab={setActiveTab}
-                   panelWidth={viewMode === 'mixed' ? panelWidth : '100%'}
+                   panelWidth="100%"
                    onImport={handleImport}
                    onNewDoc={() => { handleNewDocument(); return true; }}
                    onCreateGuide={handleGuide}
@@ -252,6 +252,7 @@ export default function App() {
                 error={error}
                 setError={setError}
                 isResizing={isResizing}
+                isVisible={viewMode === 'mixed'}
               />
             </div>
           </div>
@@ -260,7 +261,7 @@ export default function App() {
       ) : (
         <div className="flex-1 overflow-y-auto bg-background scroll-smooth">
         <div className="flex-1 overflow-y-auto bg-background scroll-smooth">
-          <HomeView onStart={handleStart} onGuide={handleGuide} onImport={handleImport} />
+          <HomeView onLibrary={handleOpenLibrary} onGuide={handleGuide} onImport={handleImport} />
         </div>
         </div>
       )}
