@@ -1,55 +1,306 @@
+/* Semantic Tokens & Base Resets */
+:root {
+    /* Typography */
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --font-serif: Georgia, Times, serif;
+    --font-mono: ui-monospace, monospace;
 
-.pdf-container {
-  background: white;
-  color: #1e293b;
-  line-height: 1.5;
-  box-sizing: border-box;
-  margin: 0 auto;
+    --font-body: var(--font-sans);
+    --font-heading: var(--font-sans);
+
+    /* Scale & Sizing */
+    --scale-ratio: 1.25;
+    --size-base: 11pt;
+
+    --size-h1: calc(var(--size-base) * var(--scale-ratio) * var(--scale-ratio) * var(--scale-ratio));
+    --size-h2: calc(var(--size-base) * var(--scale-ratio) * var(--scale-ratio));
+    --size-h3: calc(var(--size-base) * var(--scale-ratio));
+    --size-h4: var(--size-base);
+    --size-small: calc(var(--size-base) / var(--scale-ratio));
+
+    --lh-body: 1.6;
+    --lh-heading: 1.3;
+
+    /* Spacing */
+    --space-unit: 1em;
+    --space-block: 1em;
+    --space-section: 2em;
+
+    /* Colors - Default is Slate-ish */
+    --color-text: #334155;
+    --color-text-heading: #0f172a;
+    --color-bg: #ffffff;
+
+    /* Brand Palette */
+    --color-primary: #2563eb;
+    --color-secondary: #be185d;
+    --color-tertiary: #e2e8f0;
+
+    --color-accent: var(--color-primary);
+    /* Alias */
+    --color-border: var(--color-tertiary);
+    --color-code-bg: #f1f5f9;
+    --color-quote-border: var(--color-primary);
+
+    /* Variants */
+    --radius-sm: 4px;
 }
 
+/* User Customization Hooks (Updating Variables) */
+/* Font Size Overrides */
+:root[data-font-size="small"] {
+    --size-base: 9pt;
+}
+
+:root[data-font-size="medium"] {
+    --size-base: 11pt;
+}
+
+:root[data-font-size="large"] {
+    --size-base: 12pt;
+    --scale-ratio: 1.3;
+}
+
+/* Spacing Density */
+:root[data-spacing="compact"] {
+    --space-block: 0.6em;
+    --lh-body: 1.4;
+}
+
+:root[data-spacing="relaxed"] {
+    --space-block: 1.5em;
+    --lh-body: 1.75;
+}
+
+/* Accent Colors - Set Primary */
+:root[data-accent-color="blue"] {
+    --color-primary: #2563eb;
+}
+
+:root[data-accent-color="orange"] {
+    --color-primary: #ea580c;
+    --color-quote-border: #fb923c;
+}
+
+:root[data-accent-color="green"] {
+    --color-primary: #059669;
+    --color-quote-border: #34d399;
+}
+
+:root[data-accent-color="red"] {
+    --color-primary: #dc2626;
+    --color-quote-border: #f87171;
+}
+
+:root[data-accent-color="slate"] {
+    --color-primary: #475569;
+    --color-quote-border: #94a3b8;
+}
+
+/* Main Container */
+.pdf-container {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--size-base);
+    line-height: var(--lh-body);
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+/* Element Styling using Variables */
+.pdf-container h1,
+.pdf-container h2,
+.pdf-container h3,
+.pdf-container h4,
+.pdf-container h5,
+.pdf-container h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text-heading);
+    line-height: var(--lh-heading);
+    margin-top: var(--space-section);
+    margin-bottom: calc(var(--space-block) * 0.5);
+    font-weight: 700;
+}
+
+.pdf-container h1 {
+    font-size: var(--size-h1);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 0.3em;
+    margin-top: 0;
+    color: var(--color-primary);
+}
+
+.pdf-container h2 {
+    font-size: var(--size-h2);
+}
+
+.pdf-container h3 {
+    font-size: var(--size-h3);
+}
+
+.pdf-container h4 {
+    font-size: var(--size-h4);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+}
+
+.pdf-container p {
+    margin-bottom: var(--space-block);
+}
+
+.pdf-container a {
+    color: var(--color-primary);
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+}
+
+.pdf-container a:hover {
+    border-bottom-style: solid;
+}
+
+/* Lists */
+.pdf-container ul,
+.pdf-container ol {
+    margin-bottom: var(--space-block);
+    padding-left: 1.5em;
+}
+
+.pdf-container li {
+    margin-bottom: 0.25em;
+}
+
+.pdf-container li::marker {
+    color: var(--color-primary);
+}
+
+/* Blockquotes */
+.pdf-container blockquote {
+    border-left: 4px solid var(--color-quote-border);
+    margin: var(--space-block) 0;
+    padding: 0.5em 0 0.5em 1.25em;
+    background: linear-gradient(to right, var(--color-code-bg), transparent);
+    font-style: italic;
+    color: var(--color-text-heading);
+}
+
+/* Code */
+.pdf-container code {
+    font-family: var(--font-mono);
+    background: var(--color-code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: var(--radius-sm);
+    font-size: 0.9em;
+    color: var(--color-secondary);
+}
+
+.pdf-container pre {
+    background: #1e1e1e;
+    color: #e2e8f0;
+    padding: 1em;
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    margin-bottom: var(--space-block);
+}
+
+.pdf-container pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-size: 0.85em;
+}
+
+/* Tables */
+.pdf-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-block);
+    font-size: 0.95em;
+}
+
+.pdf-container th,
+.pdf-container td {
+    padding: 0.75em;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+}
+
+.pdf-container th {
+    font-weight: 600;
+    background: var(--color-code-bg);
+    color: var(--color-text-heading);
+}
+
+/* Images */
+.pdf-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+.pdf-container hr {
+    border: 0;
+    border-top: 2px solid var(--color-border);
+    margin: var(--space-section) 0;
+}
+
+/* Utilities */
+.size-a4 {
+    width: 210mm;
+    min-height: 297mm;
+}
+
+.size-letter {
+    width: 215.9mm;
+    min-height: 279.4mm;
+}
+
+.size-legal {
+    width: 215.9mm;
+    min-height: 355.6mm;
+}
+
+.size-tabloid {
+    width: 279.4mm;
+    min-height: 431.8mm;
+}
+
+.size-a3 {
+    width: 297mm;
+    min-height: 420mm;
+}
+
+.size-a5 {
+    width: 148mm;
+    min-height: 210mm;
+}
+
+/* Page Breaks - Screen */
 .html2pdf__page-break {
-  page-break-after: always;
-  height: 0;
-  margin: 0;
-  border: none;
+    page-break-after: always;
+    height: 0;
+    margin: 0;
+    border: none;
 }
 
 @media screen {
-  .html2pdf__page-break {
-    height: 30px;
-    margin: 40px -20mm;
-    background: #f8fafc;
-    position: relative;
-    border-top: 2px dashed #e2e8f0;
-    border-bottom: 2px dashed #e2e8f0;
-  }
-  .html2pdf__page-break::after {
-    content: '✂️ PAGE BREAK';
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    font-size: 11px; font-weight: 900; color: #94a3b8; background: #f8fafc; padding: 0 15px;
-  }
+    .html2pdf__page-break {
+        height: 24px;
+        margin: 30px -20mm;
+        background: #f1f5f9;
+        border-top: 1px dashed #cbd5e1;
+        border-bottom: 1px dashed #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .html2pdf__page-break::after {
+        content: '✂️ PAGE BREAK';
+        font-size: 11px;
+        font-weight: 900;
+        color: #94a3b8;
+    }
 }
-
-.size-a4 { width: 210mm; min-height: 297mm; }
-.size-letter { width: 215.9mm; min-height: 279.4mm; }
-.size-legal { width: 215.9mm; min-height: 355.6mm; }
-.size-tabloid { width: 279.4mm; min-height: 431.8mm; }
-.size-a3 { width: 297mm; min-height: 420mm; }
-.size-a5 { width: 148mm; min-height: 210mm; }
-
-/* Customization logic */
-:root[data-font-size="small"] .pdf-container { font-size: 9pt; }
-:root[data-font-size="medium"] .pdf-container { font-size: 11pt; }
-:root[data-font-size="large"] .pdf-container { font-size: 14pt; }
-
-:root[data-spacing="compact"] .pdf-container p { margin-bottom: 0.4em; }
-:root[data-spacing="relaxed"] .pdf-container p { margin-bottom: 1.4em; }
-
-:root[data-accent-color="blue"] .pdf-container h1 { border-color: #2563eb; color: #1e40af; }
-:root[data-accent-color="green"] .pdf-container h1 { border-color: #059669; color: #064e3b; }
-:root[data-accent-color="red"] .pdf-container h1 { border-color: #dc2626; color: #7f1d1d; }
-:root[data-accent-color="slate"] .pdf-container h1 { border-color: #475569; color: #0f172a; }
-
-.pdf-container h1 { font-size: 2.2em; border-bottom: 2px solid #cbd5e1; margin-bottom: 0.5em; padding-bottom: 0.2em; }
-.pdf-container h2 { font-size: 1.6em; margin-top: 1em; margin-bottom: 0.4em; }
-.pdf-container p { margin-bottom: 0.8em; }

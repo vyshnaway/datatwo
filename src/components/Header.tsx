@@ -35,10 +35,10 @@ const Header: React.FC<HeaderProps> = ({
         <header className="h-14 shrink-0 bg-white/50 backdrop-blur-md border-b border-border flex items-center px-8 z-30 relative">
             <div className="flex items-center h-full gap-2">
                 <div 
-                    className="flex items-center gap-2 pr-4 cursor-pointer group ransition-opacity" 
+                    className="flex items-center gap-2 pr-4 cursor-pointer group " 
                     onClick={() => setCurrentView('home')}
                 >
-                    <span className="font-serif font-black text-white text-lg bg-brand hover:bg-black rounded-sm px-3 py-1 tracking-tight">Dox2</span>
+                    <span className="font-serif font-black text-white text-xl bg-brand hover:bg-black transition-opacity duration-200 rounded-sm px-2 py-0.5 tracking-tight">Dox2</span>
                 </div>
                 
                 <div className="h-6 w-px bg-border mx-1 hidden md:block" />

@@ -39,14 +39,14 @@ const HomeView: React.FC<HomeViewProps> = ({ onStart, onGuide, onImport }) => {
             <button 
                 onClick={onImport} 
                 aria-label="Upload Markdown file"
-                className="h-14 px-8 bg-brand text-white rounded-full font-medium text-sm hover:bg-black hover:scale-105 transition-all shadow-xl shadow-brand/20 flex items-center gap-2 group"
+                className="h-14 px-8 bg-brand text-white rounded-full font-medium text-sm hover:bg-black transition-all shadow-xl shadow-brand/20 flex items-center gap-2 group"
             >
-              <Upload size={18} className="group-hover:-translate-y-0.5 transition-transform" /> Upload Markdown
+              <Upload size={18} className="group-hover:-translate-y-0.5 transition-transform " /> Upload Markdown
             </button>
             <button 
                 onClick={onGuide} 
                 aria-label="Open the interactive guide"
-                className="h-14 px-8 bg-white border border-border text-foreground rounded-full font-medium text-sm hover:bg-sidebar transition-all flex items-center gap-2 shadow-sm"
+                className="h-14 px-8 shadow-xl bg-white border border-border text-foreground rounded-full font-medium text-sm hover:bg-sidebar transition-all flex items-center gap-2"
             >
               <FileText size={16} className="text-brand" /> Try Walkthrough
             </button>

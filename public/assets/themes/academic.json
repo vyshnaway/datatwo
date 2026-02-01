@@ -1,0 +1,34 @@
+{
+    "options": [
+        {
+            "id": "fontSize",
+            "label": "Base Size",
+            "type": "select",
+            "values": [
+                {
+                    "id": "small",
+                    "label": "10pt"
+                },
+                {
+                    "id": "medium",
+                    "label": "12pt"
+                }
+            ]
+        },
+        {
+            "id": "spacing",
+            "label": "Line Height",
+            "type": "select",
+            "values": [
+                {
+                    "id": "compact",
+                    "label": "Single"
+                },
+                {
+                    "id": "relaxed",
+                    "label": "1.5"
+                }
+            ]
+        }
+    ]
+}

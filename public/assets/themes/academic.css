@@ -1,0 +1,103 @@
+@import "base.css";
+
+/* Academic Theme - LaTeX-like */
+:root {
+    --font-heading: 'Latin Modern', 'Times New Roman', serif;
+    --font-body: 'Latin Modern', 'Times New Roman', serif;
+
+    --color-text: #000;
+    --color-text-heading: #000;
+    --color-accent: #000;
+    /* Academic papers usually strictly black/grayscale */
+
+    --lh-body: 1.5;
+    --size-base: 10pt;
+}
+
+.pdf-container {
+    text-align: justify;
+}
+
+.pdf-container h1 {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.5em;
+    border-bottom: 0;
+    margin-bottom: 1.5em;
+}
+
+.pdf-container h2 {
+    font-size: 1.2em;
+    font-weight: bold;
+    border-bottom: 0;
+    margin-top: 1.5em;
+    margin-bottom: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+:root[data-section-numbering="true"] {
+    counter-reset: section;
+}
+
+:root[data-section-numbering="true"] .pdf-container h2::before {
+    counter-increment: section;
+    content: counter(section) ". ";
+}
+
+:root[data-section-numbering="true"] .pdf-container h2 {
+    counter-reset: subsection;
+}
+
+:root[data-section-numbering="true"] .pdf-container h3::before {
+    counter-increment: subsection;
+    content: counter(section) "." counter(subsection) " ";
+}
+
+.pdf-container h3 {
+    font-size: 1.1em;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.pdf-container p {
+    text-indent: 2em;
+    /* Classic paragraph indentation */
+    margin-bottom: 0.5em;
+}
+
+.pdf-container h1+p,
+.pdf-container h2+p,
+.pdf-container h3+p {
+    text-indent: 0;
+    /* No indent first paragraph after heading */
+}
+
+.pdf-container blockquote {
+    border-left: 0;
+    margin-left: 2em;
+    margin-right: 2em;
+    font-size: 0.9em;
+}
+
+.pdf-container ul,
+.pdf-container ol {
+    margin-left: 1em;
+}
+
+.pdf-container table {
+    margin-top: 1em;
+    margin-bottom: 1em;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+}
+
+.pdf-container th {
+    border-bottom: 1px solid #000;
+    background: transparent;
+    font-weight: bold;
+}
+
+.pdf-container td {
+    border-bottom: 0;
+}

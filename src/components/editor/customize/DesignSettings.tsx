@@ -44,12 +44,12 @@ const DesignSettings: React.FC = () => {
                         <button 
                         key={id}
                         onClick={() => setTheme(id as ThemeType)}
-                        className={`text-left p-6 rounded-[1.5rem] border transition-all relative overflow-hidden group ${isSelected ? 'border-brand-orange bg-brand-orange/10 ring-4 ring-brand-orange/5' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+                        className={`text-left p-6 rounded-[1.5rem] border transition-all relative overflow-hidden group ${isSelected ? 'border-brand-scd bg-brand-scd/10 ring-4 ring-brand-scd/5' : 'border-slate-200 bg-white hover:border-slate-300'}`}
                         >
-                        {isSelected && <Check size={16} className="absolute top-4 right-4 text-brand-orange" />}
+                        {isSelected && <Check size={16} className="absolute top-4 right-4 text-brand-scd" />}
                         <h4 className={`text-sm font-black uppercase tracking-tight mb-1 ${isSelected ? 'text-blue-900' : 'text-slate-900'}`}>{t.label}</h4>
-                        <p className={`text-[11px] font-medium leading-relaxed ${isSelected ? 'text-brand-orange' : 'text-slate-500'}`}>{t.description}</p>
-                        <div className={`mt-4 h-1.5 w-12 rounded-full transition-all ${isSelected ? 'bg-brand-orange' : 'bg-slate-100 group-hover:w-16 group-hover:bg-slate-200'}`} />
+                        <p className={`text-[11px] font-medium leading-relaxed ${isSelected ? 'text-brand-scd' : 'text-slate-500'}`}>{t.description}</p>
+                        <div className={`mt-4 h-1.5 w-12 rounded-full transition-all ${isSelected ? 'bg-brand-scd' : 'bg-slate-100 group-hover:w-16 group-hover:bg-slate-200'}`} />
                         </button>
                     );
                     })}
@@ -70,7 +70,7 @@ const DesignSettings: React.FC = () => {
                         value={activeVersion?.customCSS || ''} 
                         onChange={(e) => updateActiveMetadata({ customCSS: e.target.value })}
                         placeholder="/* Add custom CSS extensions here */&#10;.pdf-container h1 {&#10;  color: #ff0000;&#10;}"
-                        className="w-full h-full bg-slate-900 text-slate-300 font-mono text-[11px] p-4 rounded-xl outline-none focus:ring-2 ring-brand-orange/50 resize-none leading-relaxed custom-scrollbar"
+                        className="w-full h-full bg-slate-900 text-slate-300 font-mono text-[11px] p-4 rounded-xl outline-none focus:ring-2 ring-brand-scd/50 resize-none leading-relaxed custom-scrollbar"
                         spellCheck={false}
                     />
                     <div className="absolute top-2 right-2 px-2 py-1 bg-slate-800 rounded text-[9px] font-bold text-slate-500 uppercase">CSS</div>
@@ -89,7 +89,7 @@ const DesignSettings: React.FC = () => {
                         value={activeVersion?.customConfig || ''} 
                         onChange={(e) => updateActiveMetadata({ customConfig: e.target.value })}
                         placeholder="{&#10;  &quot;extend&quot;: {&#10;    &quot;fonts&quot;: { ... }&#10;  }&#10;}"
-                        className="w-full h-full bg-slate-900 text-slate-300 font-mono text-[11px] p-4 rounded-xl outline-none focus:ring-2 ring-brand-orange/50 resize-none leading-relaxed custom-scrollbar"
+                        className="w-full h-full bg-slate-900 text-slate-300 font-mono text-[11px] p-4 rounded-xl outline-none focus:ring-2 ring-brand-scd/50 resize-none leading-relaxed custom-scrollbar"
                         spellCheck={false}
                     />
                     <div className="absolute top-2 right-2 px-2 py-1 bg-slate-800 rounded text-[9px] font-bold text-slate-500 uppercase">JSON</div>

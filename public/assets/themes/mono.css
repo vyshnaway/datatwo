@@ -1,8 +1,40 @@
+@import "base.css";
 
-.pdf-container {
-  font-family: 'Fira Code', monospace;
+/* Mono Theme - Developer centric */
+:root {
+  --font-heading: 'Fira Code', 'Roboto Mono', monospace;
+  --font-body: 'Fira Code', 'Roboto Mono', monospace;
+
+  --size-base: 10pt;
+  /* Mono tends to be wider, shrink slightly */
+  --scale-ratio: 1.15;
+  /* Fewer drastic size changes */
 }
+
+.pdf-container h1,
+.pdf-container h2,
+.pdf-container h3 {
+  text-transform: uppercase;
+}
+
+.pdf-container h1 {
+  border-bottom: 2px dashed var(--color-border);
+}
+
+.pdf-container a {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+}
+
+/* Specific Line Number Overrides */
 :root[data-show-line-numbers="true"] .pdf-container pre {
-  border-left: 4px solid #10b981;
+  border-left: 4px solid var(--color-accent);
   padding-left: 1.5rem;
+  background: #0d1117;
+}
+
+:root[data-code-theme="light"] .pdf-container pre {
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
 }

@@ -1,0 +1,38 @@
+{
+    "options": [
+        {
+            "id": "fontSize",
+            "label": "Typography Scale",
+            "type": "select",
+            "values": [
+                {
+                    "id": "medium",
+                    "label": "Standard"
+                },
+                {
+                    "id": "large",
+                    "label": "Bold"
+                }
+            ]
+        },
+        {
+            "id": "accentColor",
+            "label": "Palette",
+            "type": "select",
+            "values": [
+                {
+                    "id": "orange",
+                    "label": "Sunset"
+                },
+                {
+                    "id": "blue",
+                    "label": "Electric"
+                },
+                {
+                    "id": "green",
+                    "label": "Mint"
+                }
+            ]
+        }
+    ]
+}

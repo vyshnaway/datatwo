@@ -11,6 +11,14 @@ export interface ThemeOptions {
   accentColor?: 'blue' | 'red' | 'green' | 'slate' | 'orange';
   spacing?: 'compact' | 'relaxed';
   showLineNumbers?: boolean;
+  headingStyle?: 'uppercase' | 'normal';
+  justifyText?: boolean;
+  codeTheme?: 'dark' | 'light';
+  textEffects?: 'shadow' | 'none';
+  sectionNumbering?: boolean;
+  primaryColor?: string;
+  secondaryColor?: string;
+  tertiaryColor?: string;
 }
 
 export interface UserTier {
@@ -65,7 +73,7 @@ export interface HistoryItem {
 }
 
 
-export type ThemeType = 'modern' | 'formal' | 'mono' | 'none';
+export type ThemeType = 'modern' | 'formal' | 'mono' | 'creative' | 'academic' | 'none';
 
 export type ViewState = 'home' | 'docs' | 'editor';
 export type TabState = 'edit' | 'toc' | 'draft' | 'history' | 'library' | 'customize';

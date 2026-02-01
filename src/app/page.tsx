@@ -39,7 +39,8 @@ export default function App() {
 
   // Custom Hooks
   useAuth();
-  useScrollSync(viewMode === 'mixed' && activeTab === 'edit');
+  const { scrollSync } = useStore();
+  useScrollSync(viewMode === 'mixed' && activeTab === 'edit' && scrollSync);
   const { panelWidth, isResizing, handleStartResize, handleResizeReset } = useResize();
   
   const activeVersion = useMemo(() => 
@@ -155,6 +156,11 @@ export default function App() {
   };
 
   const onExportRequest = (format: 'pdf' | 'docx' | 'html' | 'md' | 'txt') => {
+      if (format === 'pdf') {
+          // Direct native print trigger
+          executePdfExport(activeVersion?.title || "Document", pageSize, customDimensions);
+          return;
+      }
       handleExport(format, {
           markdown,
           parsedHtml,
@@ -168,14 +174,8 @@ export default function App() {
 
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-background text-foreground font-sans selection:bg-brand/20 relative">
-      <ThemeStyles />
-        
-      <Interstitial 
-        isOpen={isExporting} 
-        onComplete={() => executePdfExport(activeVersion?.title || "Document", pageSize, customDimensions)}
-        onCancel={() => setIsExporting(false)} 
-      />
 
+        
       <AuthModal 
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
@@ -247,7 +247,7 @@ export default function App() {
                 theme={theme}
                 themeOptions={themeOptions}
                 pageSize={pageSize}
-                customDimensions={{ width: 210, height: 297 }}
+                customDimensions={customDimensions}
                 customCSS={activeVersion?.customCSS}
                 error={error}
                 setError={setError}

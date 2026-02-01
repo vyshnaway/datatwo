@@ -21,9 +21,24 @@ export const useResize = (initialWidth: number = 450) => {
     useEffect(() => {
         const handleMouseMove = (e: MouseEvent) => {
             if (!isResizing || !resizeRef.current) return;
+
+            const currentWindowWidth = window.innerWidth;
+            const sidebarWidth = 60; // Approx
+            const availableWidth = currentWindowWidth - sidebarWidth;
+
+            const minEditor = availableWidth * 0.20;
+            const maxEditor = availableWidth * 0.80; // Reserves 20% for preview
+
             const delta = e.clientX - resizeRef.current.startX;
-            const newWidth = Math.min(Math.max(resizeRef.current.startWidth + delta, PANEL_MIN_WIDTH), PANEL_MAX_WIDTH);
-            setPanelWidth(newWidth);
+            const absoluteNewWidth = resizeRef.current.startWidth + delta;
+
+            // Apply 20% rules
+            // Ideally also respect pixel min/max if needed, but per user request:
+            // "no max width limit" (for editor, but constrained by preview min width)
+
+            const constrainedWidth = Math.min(Math.max(absoluteNewWidth, minEditor), maxEditor);
+
+            setPanelWidth(constrainedWidth);
         };
 
         const handleMouseUp = () => {

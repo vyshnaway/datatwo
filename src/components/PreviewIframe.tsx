@@ -39,7 +39,6 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
             overflow-x: auto;
           }
         </style>
-        <link rel="stylesheet" href="/assets/themes/base.css">
         <style id="theme-style"></style>
         <style id="custom-style"></style>
         <style>
@@ -94,18 +93,23 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
 
           @media screen {
             .html2pdf__page-break {
-              height: 30px;
-              margin: 40px -20mm;
-              background: #f8fafc;
+              height: 40px; 
+              margin: 60px -20mm;
+              background: #f1f5f9;
+              border-top: 1px dashed #cbd5e1;
+              border-bottom: 1px dashed #cbd5e1;
+              display: flex;
+              align-items: center;
+              justify-content: center;
               position: relative;
-              border-top: 2px dashed #e2e8f0;
-              border-bottom: 2px dashed #e2e8f0;
-              display: block;
             }
             .html2pdf__page-break::after {
               content: '✂️ PAGE BREAK';
-              position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-              font-size: 11px; font-weight: 900; color: #94a3b8; background: #f8fafc; padding: 0 15px;
+              font-size: 11px; 
+              font-weight: 900; 
+              color: #94a3b8; 
+              background: #f8fafc; 
+              padding: 0 15px;
             }
           }
         </style>
@@ -136,27 +140,44 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
 
       if (themeStyleEl) {
          if (theme === 'none') {
-             // Explicitly clear styles for 'none' theme
              themeStyleEl.textContent = '';
-             return;
-         }
-
-         if (themeCache.current[theme]) {
-            if (themeStyleEl.textContent !== themeCache.current[theme]) {
-               themeStyleEl.textContent = themeCache.current[theme];
-            }
          } else {
-           try {
-             // Don't fetch for none, but we handled it above.
-             const response = await fetch(`/assets/themes/${theme}.css`);
-             if (response.ok) {
-               const css = await response.text();
-               themeCache.current[theme] = css;
-               themeStyleEl.textContent = css;
+             // 1. Fetch Base CSS (Always needed)
+             try {
+                // Check if base style element exists, if not create it
+                let baseStyleEl = doc.getElementById('base-style') as HTMLStyleElement;
+                if (!baseStyleEl) {
+                    baseStyleEl = doc.createElement('style');
+                    baseStyleEl.id = 'base-style';
+                    doc.head.insertBefore(baseStyleEl, themeStyleEl);
+                }
+
+                // Simple cache-First strategy or Network-First? For dev, network first (timestamp).
+                // In prod, simple fetch.
+                const ts = new Date().getTime();
+                const baseRes = await fetch(`/assets/themes/base.css?v=${ts}`);
+                if (baseRes.ok) {
+                    baseStyleEl.textContent = await baseRes.text();
+                }
+             } catch (e) { console.error("Base CSS fetch error", e); }
+
+             // 2. Fetch Theme CSS
+             if (themeCache.current[theme]) {
+                if (themeStyleEl.textContent !== themeCache.current[theme]) {
+                   themeStyleEl.textContent = themeCache.current[theme];
+                }
+             } else {
+               try {
+                 const response = await fetch(`/assets/themes/${theme}.css?v=${Date.now()}`); // busting cache
+                 if (response.ok) {
+                   const css = await response.text();
+                   themeCache.current[theme] = css;
+                   themeStyleEl.textContent = css;
+                 }
+               } catch (err) {
+                 console.error("Theme CSS fetch failed:", err);
+               }
              }
-           } catch (err) {
-             console.error("Theme CSS fetch failed:", err);
-           }
          }
       }
     };
@@ -172,6 +193,12 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
         root.setAttribute(attr, String(value));
       }
     });
+
+    // Apply Custom Colors as CSS Variables
+    if (themeOptions.primaryColor) root.style.setProperty('--color-accent', themeOptions.primaryColor);
+    if (themeOptions.primaryColor) root.style.setProperty('--color-primary', themeOptions.primaryColor);
+    if (themeOptions.secondaryColor) root.style.setProperty('--color-secondary', themeOptions.secondaryColor);
+    if (themeOptions.tertiaryColor) root.style.setProperty('--color-tertiary', themeOptions.tertiaryColor);
 
     // 3. Update Content and Sizing
     const previewRoot = doc.getElementById('preview-root');
@@ -194,7 +221,7 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
         previewRoot.style.width = '';
         previewRoot.style.minHeight = '';
         
-        // Map other sizes
+      // Map other sizes
         const sizeMap: Record<string, string> = {
             'a4': '297mm',
             'letter': '279.4mm',
@@ -208,6 +235,37 @@ const PreviewIframe: React.FC<PreviewIframeProps> = ({ html, theme, themeOptions
 
       // Set CSS Variable for page height to drive the visual guide
       previewRoot.style.setProperty('--page-height', heightVal);
+
+      // Create Dynamic SVG for Auto Page Break Widget
+      // We need it to match the page height so it repeats correctly at the break
+      const badgeSvg = `
+        <svg width="100%" height="${heightVal}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+             <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+               <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.5" />
+               <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.5" />
+             </linearGradient>
+          </defs>
+          <!-- Dashed Line at Bottom -->
+          <line x1="0" y1="100%" x2="100%" y2="100%" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="8 8" />
+          
+          <!-- Badge Centered at Bottom -->
+          <g transform="translate(0, -12)"> <!-- Shift up by half badge height approx -->
+             <svg x="50%" y="100%" overflow="visible">
+               <g transform="translate(-60, -12)"> <!-- Center 120px wide badge -->
+                  <rect width="120" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+                  <text x="60" y="16" font-family="system-ui, sans-serif" font-size="10" font-weight="900" fill="#94a3b8" text-anchor="middle">✂️ PAGE BREAK</text>
+               </g>
+             </svg>
+          </g>
+        </svg>
+      `.replace(/\n/g, '').trim();
+      
+      const encodedSvg = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(badgeSvg)}`;
+      previewRoot.style.backgroundImage = `url("${encodedSvg}")`;
+      previewRoot.style.backgroundRepeat = 'repeat-y';
+      // Background size is automatically handled if SVG has height, but explicit size matches tile
+      previewRoot.style.backgroundSize = `100% ${heightVal}`;
     }
   }, [html, theme, themeOptions, pageSize, customDimensions, customCSS, isReady]);
 

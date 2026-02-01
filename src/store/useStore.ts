@@ -13,6 +13,7 @@ interface AppState {
     customCSS?: string;
     customConfig?: string;
     viewMode: 'editor' | 'mixed';
+    scrollSync: boolean;
     previewZoom: number;
     history: HistoryItem[];
     currentSessionId: string;
@@ -31,6 +32,7 @@ interface AppState {
     setPageSize: (size: PageSize) => void;
     setCustomDimensions: (dims: Partial<CustomDimensions>) => void;
     setViewMode: (mode: 'editor' | 'mixed') => void;
+    setScrollSync: (enabled: boolean) => void;
     setPreviewZoom: (zoom: number) => void;
     incrementUsage: () => void;
 
@@ -112,6 +114,7 @@ export const useStore = create<AppState>((set, get) => ({
     customCSS: persistedSession?.customCSS ?? '',
     customConfig: persistedSession?.customConfig ?? '',
     viewMode: persistedSession?.viewMode ?? 'editor',
+    scrollSync: persistedSession?.scrollSync ?? true,
     previewZoom: persistedSession?.previewZoom ?? 0.85,
     history: isClient ? getStoredHistory() : [],
     currentSessionId: persistedSession?.currentSessionId ?? generateId(),
@@ -173,6 +176,10 @@ export const useStore = create<AppState>((set, get) => ({
         set({ viewMode });
         get().saveSession();
     },
+    setScrollSync: (scrollSync) => {
+        set({ scrollSync });
+        get().saveSession();
+    },
     setPreviewZoom: (previewZoom) => {
         set({ previewZoom });
         get().saveSession();
@@ -189,6 +196,7 @@ export const useStore = create<AppState>((set, get) => ({
             pageSize: state.pageSize,
             customDimensions: state.customDimensions,
             viewMode: state.viewMode,
+            scrollSync: state.scrollSync,
             previewZoom: state.previewZoom,
             currentSessionId: state.currentSessionId,
             activeHistoryId: state.activeHistoryId
@@ -470,6 +478,27 @@ export const useStore = create<AppState>((set, get) => ({
         const { createClient } = await import('../lib/supabase/client');
         const supabase = createClient();
         await supabase.auth.signOut();
-        get().setUser(undefined);
+
+        // Clear Local Storage
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+        localStorage.removeItem(STORAGE_KEYS.HISTORY);
+        localStorage.removeItem(STORAGE_KEYS.USAGE);
+
+        // Reset Store State
+        set({
+            user: { tier: TIERS.anonymous, usage: { count: 0, lastReset: new Date().toISOString().split('T')[0] }, email: null },
+            markdown: INITIAL_MARKDOWN,
+            notes: [],
+            history: [],
+            activeHistoryId: null,
+            currentSessionId: generateId(),
+            theme: 'modern',
+            themeOptions: {
+                fontSize: 'medium',
+                accentColor: 'orange',
+                spacing: 'compact',
+                showLineNumbers: false
+            }
+        });
     },
 }));

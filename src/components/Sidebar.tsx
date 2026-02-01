@@ -3,7 +3,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { 
   FileText, Settings2, Download, 
   Printer, FileCode, Hash, StickyNote, History,
-  Save, GitBranch, Eye, EyeOff, List
+  Save, GitBranch, Eye, EyeOff, List, Link as LinkIcon, Unlink
 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { TabState } from '../types';
@@ -42,7 +42,7 @@ const ActionIcon: React.FC<{ icon: any; active?: boolean; onClick: () => void; l
 );
 
 const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, handleExport }) => {
-  const { createVersion, saveVersion, history, currentSessionId, user, viewMode, setViewMode } = useStore();
+  const { createVersion, saveVersion, history, currentSessionId, user, viewMode, setViewMode, scrollSync, setScrollSync } = useStore();
   const currentDocVersions = history.filter(h => h.sessionId === currentSessionId).length;
   const isVersionsAtLimit = currentDocVersions >= user.tier.maxVersionsPerDoc;
 
@@ -133,6 +133,12 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, handleExport
           )}
         </div>
         <div className="relative flex flex-col gap-2 items-center pt-2">
+           <ActionIcon 
+             icon={scrollSync ? LinkIcon : Unlink} 
+             active={scrollSync} 
+             onClick={() => setScrollSync(!scrollSync)} 
+             label={scrollSync ? "Scroll Sync On" : "Scroll Sync Off"} 
+           />
            <ActionIcon 
              icon={viewMode === 'mixed' ? Eye : EyeOff} 
              active={viewMode === 'mixed'} 

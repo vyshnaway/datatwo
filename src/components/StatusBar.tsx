@@ -32,7 +32,7 @@ const StatusBar: React.FC<StatusBarProps> = ({ activeTab }) => {
           <span className={`text-[9px] font-black uppercase tracking-widest whitespace-nowrap ${isOverLimit ? 'text-red-500' : 'text-slate-400'}`}>
             {wordCount.toLocaleString()} words / {markdown.length.toLocaleString()} chars
           </span>
-          <span className={`text-[9px] font-black uppercase tracking-widest whitespace-nowrap ${isDocsAtLimit ? 'text-brand-orange' : 'text-slate-400'}`}>
+          <span className={`text-[9px] font-black uppercase tracking-widest whitespace-nowrap ${isDocsAtLimit ? 'text-brand-scd' : 'text-slate-400'}`}>
             {groupedHistoryCount} / {user.tier.maxDocs} docs
           </span>
           <span className={`text-[9px] font-black uppercase tracking-widest whitespace-nowrap ${isVersionsAtLimit ? 'text-purple-600' : 'text-slate-400'}`}>

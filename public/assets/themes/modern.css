@@ -1,8 +1,38 @@
+@import "base.css";
 
-.pdf-container {
-  font-family: 'Inter', sans-serif;
+/* Modern Theme - Inter based, clean */
+:root {
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --color-text-heading: #111827;
+  --radius-sm: 8px;
+  /* Softer corners */
 }
+
 .pdf-container h1 {
   text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  border-bottom-width: 4px;
+  /* Chunky border */
+}
+
+:root[data-heading-style="normal"] .pdf-container h1 {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pdf-container h2 {
   letter-spacing: -0.02em;
+}
+
+.pdf-container blockquote {
+  font-style: normal;
+  background: var(--color-code-bg);
+  border-left: 0;
+  border-radius: var(--radius-sm);
+  padding: 1em;
+  color: var(--color-text);
+  font-weight: 500;
 }

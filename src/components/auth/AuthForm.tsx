@@ -111,7 +111,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ onClose, isLogin, setIsLogin }) => 
               type="email" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all placeholder:text-slate-400 font-medium"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-brand-scd focus:ring-1 focus:ring-brand-scd transition-all placeholder:text-slate-400 font-medium"
               placeholder="you@example.com"
               required
             />
@@ -126,7 +126,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ onClose, isLogin, setIsLogin }) => 
               type="password" 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all placeholder:text-slate-400 font-medium"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-brand-scd focus:ring-1 focus:ring-brand-scd transition-all placeholder:text-slate-400 font-medium"
               placeholder="••••••••"
               required
               minLength={6}
@@ -138,7 +138,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ onClose, isLogin, setIsLogin }) => 
         <button 
           type="submit" 
           disabled={loading}
-          className="w-full bg-brand-orange hover:bg-brand-dark text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-brand-orange/20 flex items-center justify-center gap-2 uppercase tracking-wider text-xs"
+          className="w-full bg-brand-scd hover:bg-brand-dark text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-brand-scd/20 flex items-center justify-center gap-2 uppercase tracking-wider text-xs"
         >
           {loading ? (
             <>
@@ -153,7 +153,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ onClose, isLogin, setIsLogin }) => 
       <div className="text-center">
         <button 
           onClick={() => { setIsLogin(!isLogin); setError(null); }}
-          className="text-xs text-slate-400 hover:text-brand-orange font-medium transition-colors"
+          className="text-xs text-slate-400 hover:text-brand-scd font-medium transition-colors"
         >
           {isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
         </button>

@@ -19,7 +19,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ onClose }) => {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="w-20 h-20 bg-brand-orange text-white rounded-full flex items-center justify-center text-3xl font-black mb-4 shadow-lg shadow-brand-orange/20 ring-4 ring-white">
+      <div className="w-20 h-20 bg-brand-scd text-white rounded-full flex items-center justify-center text-3xl font-black mb-4 shadow-lg shadow-brand-scd/20 ring-4 ring-white">
         {user.email?.[0]?.toUpperCase() || user.tier.id[0].toUpperCase()}
       </div>
       <h4 className="text-lg font-bold text-slate-800 mb-1">{user.email || 'Anonymous User'}</h4>

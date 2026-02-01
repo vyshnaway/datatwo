@@ -1,8 +1,36 @@
+@import "base.css";
 
-.pdf-container {
-  font-family: 'Playfair Display', serif;
+/* Formal Theme - Typewriter / Classic Serif */
+:root {
+  --font-heading: 'Merriweather', 'Playfair Display', Georgia, serif;
+  --font-body: 'Merriweather', Georgia, serif;
+
+  --color-text: #2c2c2c;
+  --color-accent: #1e3a8a;
+  /* Formal Dark Blue override */
+
+  --lh-body: 1.7;
+  /* Easier reading for dense serif text */
 }
+
 .pdf-container h1 {
   text-align: center;
   border-bottom-style: double;
+  border-bottom-width: 4px;
+  font-style: italic;
+  color: var(--color-text-heading);
+}
+
+.pdf-container h2 {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.2em;
+  width: 100%;
+}
+
+.pdf-container p {
+  text-align: left;
+}
+
+:root[data-justify-text="true"] .pdf-container p {
+  text-align: justify;
 }

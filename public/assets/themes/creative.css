@@ -1,0 +1,63 @@
+@import "base.css";
+
+/* Creative Theme - Bold, Expressive */
+:root {
+    --font-heading: 'Poppins', 'Montserrat', system-ui, sans-serif;
+    --font-body: 'Quicksand', 'Open Sans', system-ui, sans-serif;
+
+    --color-text-heading: #1e1e24;
+    --radius-sm: 16px;
+    /* Playful curves */
+}
+
+/* Specific Accent Variants for Creative */
+:root[data-accent-color="orange"] {
+    --color-accent: #ff6b6b;
+    --color-quote-border: #ffcc5c;
+}
+
+:root[data-accent-color="blue"] {
+    --color-accent: #4ecdc4;
+    --color-quote-border: #45b7af;
+}
+
+:root[data-accent-color="green"] {
+    --color-accent: #96ceb4;
+    --color-quote-border: #ffeead;
+}
+
+.pdf-container h1 {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    font-size: var(--size-h1);
+    border-bottom: 0;
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(120deg, transparent 60%, var(--color-accent) 60%);
+    padding-right: 0.5em;
+    margin-bottom: 0.8em;
+}
+
+:root[data-text-effects="shadow"] .pdf-container h1 {
+    text-shadow: 4px 4px 0px var(--color-quote-border);
+}
+
+.pdf-container h2 {
+    font-weight: 800;
+    color: var(--color-accent);
+}
+
+.pdf-container blockquote {
+    background: #fff;
+    border-left: 8px solid var(--color-accent);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1.5em;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.pdf-container a {
+    border-bottom: 2px solid var(--color-accent);
+    font-weight: 600;
+}

@@ -1,98 +1,138 @@
 
 import { PDFGenerator, PageSize, CustomDimensions } from '../../types';
-// import html2pdf from 'html2pdf.js'; // Removed for SSR safety
 
 export class ClientHTML2PDFGenerator implements PDFGenerator {
     async generate(elementId: string, filename: string, pageSize: PageSize, customDimensions?: CustomDimensions): Promise<void> {
+        // 1. Find source content
         const container = document.getElementById(elementId);
         if (!container) throw new Error("Preview container not found");
 
-        const iframe = container.querySelector('iframe');
-        if (!iframe) throw new Error("Preview iframe not found");
+        const sourceIframe = container.querySelector('iframe');
+        if (!sourceIframe) throw new Error("Source iframe not found");
 
-        const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
-        if (!iframeDoc) throw new Error("Preview document not accessible");
+        const sourceDoc = sourceIframe.contentDocument || sourceIframe.contentWindow?.document;
+        if (!sourceDoc) throw new Error("Source document not accessible");
 
-        const element = iframeDoc.getElementById('preview-root');
-        if (!element) throw new Error("Preview root element not found");
+        const sourceRoot = sourceDoc.getElementById('preview-root');
+        if (!sourceRoot) throw new Error("Preview root element not found");
 
-        // Wait for all fonts to be ready in both contexts
-        await Promise.all([
-            document.fonts.ready,
-            iframeDoc.fonts.ready
-        ]);
+        // 2. Create Print Iframe
+        const printIframe = document.createElement('iframe');
+        printIframe.style.position = 'absolute';
+        printIframe.style.width = '0px';
+        printIframe.style.height = '0px';
+        printIframe.style.border = 'none';
+        document.body.appendChild(printIframe);
 
-        // Create a temporary rendering container in the main document context
-        const tempDiv = document.createElement('div');
-        tempDiv.style.position = 'absolute';
-        tempDiv.style.left = '-9999px';
-        tempDiv.style.top = '-9999px';
-        tempDiv.style.width = element.style.width || '210mm';
-        tempDiv.id = 'temp-pdf-render-context';
-
-        // Clone the content
-        const contentClone = element.cloneNode(true) as HTMLElement;
-        tempDiv.appendChild(contentClone);
-
-        // Import styles from the iframe to the main document context
-        const iframeStyles = iframeDoc.querySelectorAll('style, link[rel="stylesheet"]');
-        iframeStyles.forEach(s => {
-            const clonedStyle = s.cloneNode(true);
-            tempDiv.appendChild(clonedStyle);
-        });
-
-        // Also include main document fonts and basic styles
-        const mainStyles = document.querySelectorAll('link[href*="fonts.googleapis.com"]');
-        mainStyles.forEach(s => tempDiv.appendChild(s.cloneNode(true)));
-
-        document.body.appendChild(tempDiv);
-
-        const formatMap: Record<PageSize, string | [number, number]> = {
-            'a4': 'a4',
-            'letter': 'letter',
-            'legal': 'legal',
-            'tabloid': 'tabloid',
-            'a3': 'a3',
-            'a5': 'a5',
-            'custom': customDimensions ? [customDimensions.width, customDimensions.height] as [number, number] : 'a4'
-        };
-
-        const opt = {
-            margin: 10,
-            filename: `${filename.replace(/[^a-z0-9]/gi, '_')}.pdf`,
-            image: { type: 'jpeg' as const, quality: 0.98 },
-            html2canvas: {
-                scale: 2,
-                useCORS: true,
-                letterRendering: true,
-                logging: false,
-                allowTaint: true
-            },
-            jsPDF: { unit: 'mm', format: formatMap[pageSize], orientation: 'portrait' as const },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-        };
-
-        try {
-            // Small delay to ensure styles are applied to the cloned DOM
-            await new Promise(resolve => setTimeout(resolve, 500));
-
-            // Dynamic import to avoid SSR issues
-            const html2pdf = (await import('html2pdf.js')).default;
-            await html2pdf().set(opt).from(contentClone).save();
-        } catch (error: unknown) {
-            console.error("PDF Generation Error:", error);
-            const message = error instanceof Error ? error.message : String(error);
-            const isCanvasError = message.toLowerCase().includes('canvas');
-            throw new Error(isCanvasError ? "Document is too complex for browser memory. Try reducing images or code blocks." : "PDF Generation failed.");
-        } finally {
-            // Clean up the temporary DOM
-            if (document.body.contains(tempDiv)) {
-                document.body.removeChild(tempDiv);
-            }
+        const printDoc = printIframe.contentWindow?.document;
+        if (!printDoc) {
+            document.body.removeChild(printIframe);
+            throw new Error("Could not create print document");
         }
+
+        // 3. Construct Page Size CSS
+        let sizeCss = '';
+        if (pageSize === 'custom' && customDimensions) {
+            sizeCss = `@page { size: ${customDimensions.width}mm ${customDimensions.height}mm; margin: 0mm; }`;
+        } else {
+            // Map standard sizes if needed, or rely on naming (browser support varies)
+            // Chrome supports standard names in @page size usually.
+            sizeCss = `@page { size: ${pageSize}; margin: 0mm; }`;
+        }
+
+        // Hide headers/footers if possible (browser dependent)
+        sizeCss += `
+            body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; } 
+            @media print { 
+               .no-print { display: none; } 
+               /* Ensure background colors are printed */
+               * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            }
+        `;
+
+        // 4. Copy Styles and Content
+        // We need to copy styles from Source Iframe to Print Iframe
+        const styles = Array.from(sourceDoc.querySelectorAll('style, link[rel="stylesheet"]'));
+        const headHtml = styles.map(s => s.outerHTML).join('\n');
+
+        // Copy Fonts from Main Doc (if any relevant)
+        const mainFonts = Array.from(document.querySelectorAll('link[href*="fonts"]'));
+        const fontsHtml = mainFonts.map(s => s.outerHTML).join('\n');
+
+        printDoc.open();
+        printDoc.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>${filename}</title>
+                ${fontsHtml}
+                ${headHtml}
+                <style>${sizeCss}</style>
+            </head>
+            <body>
+                ${sourceRoot.outerHTML}
+                <script>
+                    // Wait for resources then print
+                    window.onload = () => {
+                        // Some delay for fonts/images
+                        setTimeout(() => {
+                            window.print();
+                            // Cleanup is handled by parent or by timeout, 
+                            // but native print blocks JS execution in many browsers until closed.
+                            // We can remove iframe after print returns.
+                        }, 500);
+                    };
+                </script>
+            </body>
+            </html>
+        `);
+        printDoc.close();
+
+        // 4b. Copy Attributes (Critical for CSS Variables on :root and data-theme selectors)
+        try {
+            const sourceHtml = sourceDoc.documentElement;
+            const printHtml = printDoc.documentElement;
+            if (sourceHtml && printHtml) {
+                printHtml.className = sourceHtml.className;
+                // Append styles to existing style if any, but usually printHtml is clean
+                printHtml.style.cssText = sourceHtml.style.cssText;
+
+                Array.from(sourceHtml.attributes).forEach(attr => {
+                    if (attr.name !== 'class' && attr.name !== 'style') {
+                        printHtml.setAttribute(attr.name, attr.value);
+                    }
+                });
+            }
+
+            const sourceBody = sourceDoc.body;
+            const printBody = printDoc.body;
+            if (sourceBody && printBody) {
+                printBody.className = sourceBody.className;
+                printBody.style.cssText = sourceBody.style.cssText; // e.g. padding/margin
+                Array.from(sourceBody.attributes).forEach(attr => {
+                    if (attr.name !== 'class' && attr.name !== 'style') {
+                        printBody.setAttribute(attr.name, attr.value);
+                    }
+                });
+            }
+        } catch (e) {
+            console.warn("Failed to copy attributes:", e);
+        }
+
+        // 5. Cleanup
+        // We set a long timeout to ensure the print dialog has time to open.
+        // Once opened, the iframe content is usually buffered by the browser print service.
+        setTimeout(() => {
+            if (document.body.contains(printIframe)) {
+                document.body.removeChild(printIframe);
+            }
+        }, 60 * 1000); // 1 minute cleanup
+
+        // Note: We return Promise<void> immediately as we can't reliably detect print completion/cancellation cross-browser
+        return Promise.resolve();
     }
 
     estimateTime(contentLength: number): number {
-        return Math.max(2000, Math.min(10000, contentLength * 1.2));
+        return 1000; // Native print is fast to trigger
     }
 }

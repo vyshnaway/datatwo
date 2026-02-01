@@ -81,44 +81,46 @@ const EditorPanel: React.FC<EditorPanelProps> = ({
   return (
     <div className="flex h-full flex-col bg-surface border-l border-border min-h-0 shadow-[20px_0_50px_rgba(0,0,0,0.02)] z-10" style={{ width: typeof panelWidth === 'number' ? `${panelWidth}px` : panelWidth }}>
       {/* Header */}
-      <div className="h-16 border-b border-border flex items-center px-6 shrink-0 bg-surface/80 backdrop-blur-sm gap-4 relative z-20">
-        {activeTab === 'library' || activeTab === 'customize' || activeTab === 'history' ? (
-           <h2 className="text-xs font-serif italic text-slate-500 tracking-wide">
-             {activeTab === 'library' ? 'Project Library' : 
-              activeTab === 'history' ? 'Version History' : 'Page Configuration'}
-           </h2>
-        ) : (
-          <div className="flex-1 flex items-center min-w-0">
-             <div className="flex-1 flex flex-col justify-center min-w-0 gap-0.5">
-                <div className="flex items-center gap-3 min-w-0">
-                   <span className="text-sm font-serif font-medium text-foreground truncate">
-                     {activeVersion?.title || 'Untitled Project'}
-                   </span>
-                   <span className="px-2 py-0.5 rounded-full bg-sidebar border border-border text-[10px] font-medium text-slate-500">
-                     v{activeVersion?.version || 1}
-                   </span>
-                </div>
-                <span className="text-[11px] text-slate-400 truncate font-light">
-                  {activeVersion?.versionName || 'Snapshot'}
-                </span>
-             </div>
-          </div>
-        )}
-        
-        <div className="shrink-0 flex items-center gap-1">
-          {(activeTab === 'edit' || activeTab === 'draft') && (
-            <div className="flex items-center gap-2">
-              <button 
-                 onClick={handleEditIdentity}
-                 className="p-2 text-slate-400 hover:text-foreground hover:bg-sidebar rounded-full transition-all"
-                 title="Edit Metadata"
-               >
-                 <Edit3 size={16} />
-               </button>
+      {/* Header */}
+      {activeTab !== 'library' && (
+        <div className="h-16 border-b border-border flex items-center px-6 shrink-0 bg-surface/80 backdrop-blur-sm gap-4 relative z-20">
+          {(activeTab === 'customize' || activeTab === 'history') ? (
+             <h2 className="text-xs font-serif italic text-slate-500 tracking-wide">
+               {activeTab === 'history' ? 'Version History' : 'Page Configuration'}
+             </h2>
+          ) : (
+            <div className="flex-1 flex items-center min-w-0">
+               <div className="flex-1 flex flex-col justify-center min-w-0 gap-0.5">
+                  <div className="flex items-center gap-3 min-w-0">
+                     <span className="text-sm font-serif font-medium text-foreground truncate">
+                       {activeVersion?.title || 'Untitled Project'}
+                     </span>
+                     <span className="px-2 py-0.5 rounded-full bg-sidebar border border-border text-[10px] font-medium text-slate-500">
+                       v{activeVersion?.version || 1}
+                     </span>
+                  </div>
+                  <span className="text-[11px] text-slate-400 truncate font-light">
+                    {activeVersion?.versionName || 'Snapshot'}
+                  </span>
+               </div>
             </div>
           )}
+          
+          <div className="shrink-0 flex items-center gap-1">
+            {(activeTab === 'edit' || activeTab === 'draft') && (
+              <div className="flex items-center gap-2">
+                <button 
+                   onClick={handleEditIdentity}
+                   className="p-2 text-slate-400 hover:text-foreground hover:bg-sidebar rounded-full transition-all"
+                   title="Edit Metadata"
+                 >
+                   <Edit3 size={16} />
+                 </button>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {limitError && (
         <div className="bg-brand/10 border-b border-brand/20 p-4 flex items-center gap-3 animate-in slide-in-from-top duration-300">
